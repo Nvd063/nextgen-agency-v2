@@ -1659,3 +1659,460 @@ a {
     transition: none;
   }
 }
+
+
+
+/* ==================================
+   INTERACTIVE DEVELOPMENT PROCESS
+================================== */
+
+.dc-process {
+  padding: 70px 0;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    #07335b35,
+    transparent 65%
+  ), #030d19;
+}
+
+.dc-process-container {
+  max-width: 1180px;
+}
+
+.dc-process-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.dc-process-heading .dc-section-label {
+  justify-content: center;
+}
+
+.dc-process-heading h2 {
+  margin-top: 12px;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+
+.dc-process-heading h2 span {
+  background: linear-gradient(
+    110deg,
+    #a5efff,
+    #00bfff,
+    #0066ff
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dc-process-heading p {
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Phase navigation */
+
+.dc-process-navigation {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dc-process-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: 8px;
+  padding: 16px 8px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.dc-process-step-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #00bfff25;
+  border-radius: 13px;
+  background: #0b2032;
+  color: #39d5ff;
+  transition: 0.3s;
+}
+
+.dc-process-step-number {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.dc-process-step-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dc-process-step.is-active {
+  background: #00bfff08;
+  border-color: #00bfff30;
+  color: #39d5ff;
+}
+
+.dc-process-step.is-active .dc-process-step-icon {
+  background: linear-gradient(135deg, #00bfff, #0066ff);
+  border-color: transparent;
+  color: #030d19;
+  box-shadow: 0 0 20px #00bfff20;
+}
+
+.dc-process-progress {
+  height: 2px;
+  margin: 18px 0 24px;
+  border-radius: 10px;
+  background: #ffffff12;
+  overflow: hidden;
+}
+
+.dc-process-progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, #0066ff, #00bfff);
+}
+
+/* Main interactive panel */
+
+.dc-process-panel {
+  overflow: hidden;
+  border: 1px solid #00bfff20;
+  border-radius: 20px;
+  background: linear-gradient(
+    125deg,
+    #0a1c2d,
+    #06121f
+  );
+}
+
+.dc-process-panel-inner {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 30px;
+  padding: 32px;
+  min-height: 320px;
+}
+
+.dc-process-content {
+  min-width: 0;
+}
+
+.dc-process-kicker {
+  color: #39d5ff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.dc-process-content h3 {
+  margin-top: 12px;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.dc-process-content > p {
+  max-width: 530px;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.dc-process-deliverables {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.dc-process-deliverables > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #d5e4ef;
+}
+
+.dc-process-deliverables svg {
+  color: #00bfff;
+  flex-shrink: 0;
+}
+
+.dc-process-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 16px;
+  color: #39d5ff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dc-process-step:focus-visible,
+.dc-process-next:focus-visible {
+  outline: 2px solid #00bfff;
+  outline-offset: 4px;
+}
+
+/* Animated orbital visual */
+
+.dc-process-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.dc-process-orbit {
+  position: absolute;
+  border: 1px solid #00bfff25;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dc-process-orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #39d5ff;
+  box-shadow: 0 0 12px #00bfff;
+}
+
+.orbit-one {
+  inset: 5%;
+  animation: dc-orbit-spin 18s linear infinite;
+}
+
+.orbit-two {
+  inset: 17%;
+  animation: dc-orbit-spin 12s linear infinite reverse;
+}
+
+.orbit-three {
+  inset: 28%;
+  border-style: dashed;
+  animation: dc-orbit-spin 25s linear infinite;
+}
+
+.dc-process-art-core {
+  display: grid;
+  place-items: center;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  border: 1px solid #00bfff45;
+  background: linear-gradient(145deg, #123950, #081b2c);
+  color: #39d5ff;
+  box-shadow: 0 0 45px #00bfff15;
+  z-index: 2;
+}
+
+.dc-process-art-core svg {
+  width: 55%;
+  height: 55%;
+}
+
+.dc-process-art-number {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #ffffff0b;
+  font-size: 90px;
+  font-weight: 800;
+  line-height: 1;
+  z-index: -1;
+}
+
+@keyframes dc-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (hover: hover) {
+  .dc-process-step:hover {
+    border-color: #00bfff40;
+  }
+
+  .dc-process-next:hover {
+    color: #ffffff;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .dc-process-panel-inner {
+    padding: 26px;
+    gap: 20px;
+  }
+
+  .dc-process-art {
+    max-width: 230px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .dc-process {
+    padding: 45px 0;
+  }
+
+  .dc-process-heading {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .dc-process-heading .dc-section-label {
+    justify-content: flex-start;
+  }
+
+  .dc-process-heading h2 {
+    font-size: clamp(29px, 8vw, 40px);
+  }
+
+  .dc-process-heading p {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .dc-process-navigation {
+    gap: 4px;
+  }
+
+  .dc-process-step {
+    gap: 5px;
+    padding: 10px 2px;
+    border-radius: 9px;
+  }
+
+  .dc-process-step-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .dc-process-step-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dc-process-step-number {
+    font-size: 9px;
+  }
+
+  .dc-process-step-title {
+    font-size: clamp(8px, 2.4vw, 11px);
+    letter-spacing: -0.2px;
+  }
+
+  .dc-process-progress {
+    margin: 12px 0 16px;
+  }
+
+  .dc-process-panel {
+    border-radius: 15px;
+  }
+
+  .dc-process-panel-inner {
+    position: relative;
+    display: block;
+    padding: 20px 16px;
+    min-height: 285px;
+  }
+
+  .dc-process-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .dc-process-content h3 {
+    font-size: 24px;
+    margin-top: 10px;
+  }
+
+  .dc-process-content > p {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  .dc-process-deliverables {
+    margin-top: 15px;
+    gap: 8px;
+  }
+
+  .dc-process-deliverables > div {
+    font-size: 12px;
+  }
+
+  .dc-process-next {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .dc-process-art {
+    position: absolute;
+    right: 10px;
+    bottom: 15px;
+    width: 120px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .dc-process-art-number {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 340px) {
+  .dc-process-step-title {
+    font-size: 8px;
+  }
+
+  .dc-process-step-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .dc-process-panel-inner {
+    padding: 16px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-process-orbit {
+    animation: none;
+  }
+
+  .dc-process-step,
+  .dc-process-step-icon {
+    transition: none;
+  }
+}
