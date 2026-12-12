@@ -1,0 +1,1225 @@
+/* ========================================
+   DEVCORE SYSTEM — ABOUT PAGE
+======================================== */
+
+.dc-about {
+  --dca-bg: #030d19;
+  --dca-panel: #0a1b2b;
+  --dca-cyan: #39d5ff;
+  --dca-muted: #94a3b8;
+  --dca-border: #00bfff20;
+
+  background: var(--dca-bg);
+  color: #f1f5f9;
+  overflow: clip;
+}
+
+.dca-container {
+  width: calc(100% - 48px);
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.dca-section {
+  padding: 48px 0;
+}
+
+.dc-about h1,
+.dc-about h2,
+.dc-about h3,
+.dc-about p {
+  margin: 0;
+}
+
+.dc-about h2 {
+  font-size: clamp(28px, 3.5vw, 43px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.dc-about h2 > span,
+.dca-hero-content h1 > span {
+  background: linear-gradient(
+    110deg,
+    #a5efff,
+    #00bfff,
+    #0066ff
+  );
+
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dca-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--dca-cyan);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+}
+
+.dca-label > span {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--dca-cyan);
+  box-shadow: 0 0 12px #00bfff60;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.dca-hero {
+  position: relative;
+  padding: 130px 0 35px;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 30%,
+      #0066ff13,
+      transparent 55%
+    ),
+    #030d19;
+}
+
+.dca-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 30px;
+  color: #7892aa;
+  font-size: 11px;
+}
+
+.dca-breadcrumb a {
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+.dca-breadcrumb span:last-child {
+  color: var(--dca-cyan);
+}
+
+.dca-hero-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+
+  align-items: center;
+  gap: 40px;
+}
+
+.dca-hero-content {
+  min-width: 0;
+}
+
+.dca-hero-content h1 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+}
+
+.dca-hero-content h1 > span {
+  display: block;
+  margin-top: 5px;
+}
+
+.dca-hero-content > p {
+  max-width: 530px;
+  margin-top: 20px;
+  color: var(--dca-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dca-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.dca-primary-button,
+.dca-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.dca-primary-button {
+  background: linear-gradient(
+    110deg,
+    #00a8df,
+    #0066ff
+  );
+
+  color: #ffffff;
+}
+
+.dca-secondary-button {
+  border: 1px solid #ffffff18;
+  background: #ffffff04;
+  color: #c4d5e4;
+}
+
+/* ========================================
+   HERO TECHNOLOGY VISUAL
+======================================== */
+
+.dca-hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 350px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--dca-border);
+  border-radius: 20px;
+
+  background:
+    radial-gradient(
+      circle,
+      #0066ff16,
+      transparent 65%
+    ),
+    #061421;
+}
+
+.dca-visual-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      #00bfff08 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #00bfff08 1px,
+      transparent 1px
+    );
+
+  background-size: 25px 25px;
+  mask-image: radial-gradient(
+    ellipse,
+    black,
+    transparent 80%
+  );
+}
+
+.dca-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  border: 1px solid #00bfff25;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dca-orbit-one {
+  width: 145px;
+}
+
+.dca-orbit-two {
+  width: 215px;
+  border-style: dashed;
+}
+
+.dca-orbit-three {
+  width: 285px;
+  border-color: #00bfff15;
+}
+
+.dca-visual-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border: 1px solid #00bfff40;
+  border-radius: 25px;
+  background: #071a2d;
+  box-shadow: 0 0 50px #0066ff25;
+}
+
+.dca-visual-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+}
+
+.dca-visual-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #00bfff30;
+  border-radius: 12px;
+  background: #0b2032;
+  color: var(--dca-cyan);
+}
+
+.dca-node-one {
+  top: 13%;
+  left: 18%;
+}
+
+.dca-node-two {
+  top: 13%;
+  right: 18%;
+}
+
+.dca-node-three {
+  bottom: 15%;
+  left: 18%;
+}
+
+.dca-node-four {
+  bottom: 15%;
+  right: 18%;
+}
+
+.dca-visual-caption {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  left: 10px;
+  color: #7892aa;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* ========================================
+   CAPABILITIES STRIP
+======================================== */
+
+.dca-capabilities {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.dca-capability {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #ffffff0e;
+  border-radius: 9px;
+  background: #0a1b2b;
+  color: #c4d5e4;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dca-capability svg {
+  flex-shrink: 0;
+  color: var(--dca-cyan);
+}
+
+/* ========================================
+   WHO WE ARE
+======================================== */
+
+.dca-story-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
+
+  align-items: center;
+  gap: 45px;
+}
+
+.dca-story-content {
+  min-width: 0;
+}
+
+.dca-story-content p {
+  margin-top: 15px;
+  color: var(--dca-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.dca-expertise-panel {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--dca-border);
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    #0b2032,
+    #071421
+  );
+}
+
+.dca-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.dca-panel-top > span {
+  color: #7892aa;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.dca-icon-box {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #00bfff20;
+  border-radius: 10px;
+  background: #00bfff0c;
+  color: var(--dca-cyan);
+}
+
+.dca-expertise-panel h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.dca-expertise-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.dca-expertise-list > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b7c9d9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dca-expertise-list svg {
+  flex-shrink: 0;
+  color: var(--dca-cyan);
+}
+
+.dca-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--dca-cyan);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.dca-section-heading {
+  max-width: 750px;
+  margin-bottom: 24px;
+}
+
+.dca-section-heading > p {
+  margin-top: 10px;
+  color: var(--dca-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   MISSION AND VISION
+======================================== */
+
+.dca-mv-section {
+  background: #06121f;
+  border-block: 1px solid #ffffff06;
+}
+
+.dca-mv-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+.dca-mv-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 26px;
+  border: 1px solid var(--dca-border);
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #0b2032,
+    #071421
+  );
+}
+
+.dca-card-number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: #7892aa;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.dca-mv-card h3 {
+  margin-top: 17px;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.dca-mv-card p {
+  position: relative;
+  max-width: 420px;
+  margin-top: 12px;
+  color: var(--dca-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dca-mv-watermark {
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+  z-index: -1;
+  width: 180px;
+  height: 180px;
+  color: #00bfff08;
+  stroke-width: 0.7;
+  pointer-events: none;
+}
+
+/* ========================================
+   CORE VALUES
+======================================== */
+
+.dca-values-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.dca-value-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #ffffff10;
+  border-radius: 12px;
+  background: #0a1b2b;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.dca-value-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dca-value-top > span {
+  color: #52738f;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.dca-value-card h3 {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dca-value-card p {
+  margin-top: 8px;
+  color: var(--dca-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* ========================================
+   ENGINEERING APPROACH
+======================================== */
+
+.dca-approach-section {
+  background: #06121f;
+}
+
+.dca-approach-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.dca-approach-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #ffffff10;
+  border-top: 2px solid #00bfff60;
+  border-radius: 10px;
+  background: #0a1b2b;
+}
+
+.dca-approach-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dca-approach-top > span {
+  color: #7892aa;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+.dca-approach-card h3 {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dca-approach-card p {
+  margin-top: 8px;
+  color: var(--dca-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* ========================================
+   GLOBAL PERSPECTIVE
+======================================== */
+
+.dca-global-panel {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.3fr)
+    minmax(0, 0.7fr);
+
+  align-items: center;
+  gap: 25px;
+  padding: 30px;
+  overflow: hidden;
+  border: 1px solid var(--dca-border);
+  border-radius: 16px;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 50%,
+      #0066ff15,
+      transparent 55%
+    ),
+    #081827;
+}
+
+.dca-global-content {
+  min-width: 0;
+}
+
+.dca-global-content h2 > span {
+  display: block;
+}
+
+.dca-global-content p {
+  max-width: 550px;
+  margin-top: 14px;
+  color: var(--dca-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dca-global-content .dca-text-link {
+  margin-top: 15px;
+}
+
+.dca-global-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 230px;
+  color: #00bfff80;
+}
+
+.dca-global-visual > svg {
+  position: relative;
+}
+
+.dca-global-ring {
+  position: absolute;
+  width: 170px;
+  aspect-ratio: 1;
+  border: 1px solid #00bfff20;
+  border-radius: 50%;
+}
+
+.dca-global-ring:nth-child(2) {
+  width: 200px;
+  border-style: dashed;
+}
+
+.dca-global-ring:nth-child(3) {
+  width: 230px;
+  border-color: #00bfff10;
+}
+
+.dca-global-dot {
+  position: absolute;
+  top: 36%;
+  left: 57%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dca-cyan);
+  box-shadow: 0 0 15px #00bfff;
+}
+
+/* ========================================
+   FINAL CTA
+======================================== */
+
+.dca-final-section {
+  padding: 0 0 40px;
+}
+
+.dca-final-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px;
+  border: 1px solid #00bfff30;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    120deg,
+    #0b2032,
+    #061421
+  );
+}
+
+.dca-final-cta p {
+  margin-top: 10px;
+  color: var(--dca-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dca-final-cta .dca-primary-button {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   HOVER & ACCESSIBILITY
+======================================== */
+
+@media (hover: hover) {
+  .dca-primary-button:hover {
+    box-shadow: 0 5px 25px #0066ff35;
+  }
+
+  .dca-secondary-button:hover {
+    border-color: #00bfff60;
+    color: var(--dca-cyan);
+  }
+
+  .dca-value-card:hover {
+    border-color: #00bfff50;
+    background: #0c2235;
+  }
+
+  .dca-text-link:hover,
+  .dca-breadcrumb a:hover {
+    color: #a5efff;
+  }
+}
+
+.dc-about a:focus-visible {
+  outline: 2px solid var(--dca-cyan);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+  .dca-hero-grid {
+    gap: 25px;
+  }
+
+  .dca-hero-content h1 {
+    font-size: clamp(35px, 4.5vw, 52px);
+    letter-spacing: -1.8px;
+  }
+
+  .dca-hero-visual {
+    height: 310px;
+  }
+
+  .dca-story-grid {
+    gap: 25px;
+  }
+
+  .dca-capability {
+    padding: 12px;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .dca-approach-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+  .dca-container {
+    width: calc(100% - 28px);
+  }
+
+  .dca-section {
+    padding: 27px 0;
+  }
+
+  .dc-about h2 {
+    font-size: clamp(24px, 6vw, 32px);
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+  }
+
+  .dca-label {
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+
+  /* Hero */
+
+  .dca-hero {
+    padding: 95px 0 20px;
+  }
+
+  .dca-breadcrumb {
+    margin-bottom: 18px;
+    font-size: 10px;
+  }
+
+  .dca-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .dca-hero-content h1 {
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+  }
+
+  .dca-hero-content > p {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .dca-hero-actions {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .dca-primary-button,
+  .dca-secondary-button {
+    min-height: 44px;
+    padding: 9px 12px;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .dca-primary-button svg,
+  .dca-secondary-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Compact technology visual */
+
+  .dca-hero-visual {
+    height: 205px;
+    border-radius: 12px;
+  }
+
+  .dca-visual-core {
+    width: 78px;
+    height: 78px;
+    border-radius: 17px;
+  }
+
+  .dca-visual-logo {
+    width: 65px;
+    height: 65px;
+  }
+
+  .dca-orbit-one {
+    width: 100px;
+  }
+
+  .dca-orbit-two {
+    width: 145px;
+  }
+
+  .dca-orbit-three {
+    width: 190px;
+  }
+
+  .dca-visual-node {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .dca-visual-node svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .dca-visual-caption {
+    bottom: 8px;
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  /* Capabilities */
+
+  .dca-capabilities {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .dca-capability {
+    min-height: 48px;
+    padding: 10px;
+    gap: 7px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .dca-capability svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Company introduction */
+
+  .dca-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .dca-story-content p {
+    margin-top: 11px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .dca-expertise-panel {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .dca-expertise-panel h3 {
+    font-size: 19px;
+  }
+
+  .dca-panel-top {
+    margin-bottom: 10px;
+  }
+
+  .dca-expertise-list {
+    gap: 9px;
+    margin: 14px 0;
+  }
+
+  .dca-expertise-list > div {
+    font-size: 12px;
+  }
+
+  .dca-expertise-list svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .dca-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .dca-icon-box svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  /* Section headings */
+
+  .dca-section-heading {
+    margin-bottom: 16px;
+  }
+
+  .dca-section-heading > p {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  /* Mission and vision */
+
+  .dca-mv-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .dca-mv-card {
+    padding: 13px;
+    border-radius: 10px;
+  }
+
+  .dca-card-number {
+    position: static;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .dca-mv-card h3 {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .dca-mv-card p {
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .dca-mv-watermark {
+    width: 110px;
+    height: 110px;
+  }
+
+  /* Core values */
+
+  .dca-values-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .dca-value-card {
+    padding: 13px;
+    border-radius: 10px;
+  }
+
+  .dca-value-card h3 {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .dca-value-card p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .dca-value-top > span {
+    font-size: 9px;
+  }
+
+  /* Engineering approach */
+
+  .dca-approach-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .dca-approach-card {
+    padding: 13px;
+    border-radius: 8px;
+  }
+
+  .dca-approach-top > span {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .dca-approach-card h3 {
+    margin-top: 11px;
+    font-size: 16px;
+  }
+
+  .dca-approach-card p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Global perspective */
+
+  .dca-global-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .dca-global-content p {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .dca-global-content .dca-text-link {
+    margin-top: 8px;
+  }
+
+  .dca-global-visual {
+    height: 150px;
+  }
+
+  .dca-global-visual > svg {
+    width: 95px;
+    height: 95px;
+  }
+
+  .dca-global-ring {
+    width: 105px;
+  }
+
+  .dca-global-ring:nth-child(2) {
+    width: 125px;
+  }
+
+  .dca-global-ring:nth-child(3) {
+    width: 145px;
+  }
+
+  /* Final CTA */
+
+  .dca-final-section {
+    padding-bottom: 25px;
+  }
+
+  .dca-final-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .dca-final-cta p {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+  .dca-container {
+    width: calc(100% - 24px);
+  }
+
+  .dca-hero-content h1 {
+    font-size: 29px;
+  }
+
+  .dca-mv-card,
+  .dca-value-card,
+  .dca-approach-card {
+    padding: 11px;
+  }
+
+  .dca-capability {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .dca-panel-top > span {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-about a,
+  .dca-value-card {
+    transition: none;
+  }
+}
