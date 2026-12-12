@@ -1,0 +1,1103 @@
+/* ========================================
+   DEVCORE — SERVICES MODULE
+======================================== */
+
+.dcs-page {
+  --dcs-bg: #030d19;
+  --dcs-panel: #0a1b2b;
+  --dcs-cyan: #39d5ff;
+  --dcs-muted: #94a3b8;
+  --dcs-border: #00bfff20;
+
+  background: var(--dcs-bg);
+  color: #f1f5f9;
+  overflow: clip;
+}
+
+.dcs-page * {
+  box-sizing: border-box;
+}
+
+.dcs-container {
+  width: calc(100% - 48px);
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.dcs-page h1,
+.dcs-page h2,
+.dcs-page h3,
+.dcs-page p {
+  margin: 0;
+}
+
+.dcs-page a {
+  text-decoration: none;
+}
+
+.dcs-section {
+  padding: 42px 0;
+}
+
+.dcs-page h2 {
+  font-size: clamp(28px, 3.5vw, 43px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  font-weight: 700;
+}
+
+.dcs-page h1 > span,
+.dcs-page h2 > span {
+  background: linear-gradient(
+    110deg,
+    #a5efff,
+    #00bfff,
+    #0066ff
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dcs-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: var(--dcs-cyan);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  line-height: 1.5;
+}
+
+.dcs-label > span {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--dcs-cyan);
+  box-shadow: 0 0 12px #00bfff60;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.dcs-hero {
+  padding: 130px 0 30px;
+  background:
+    radial-gradient(
+      ellipse at 80% 30%,
+      #0066ff16,
+      transparent 55%
+    ),
+    var(--dcs-bg);
+}
+
+.dcs-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 28px;
+  color: #7892aa;
+  font-size: 11px;
+}
+
+.dcs-breadcrumb a {
+  color: var(--dcs-muted);
+}
+
+.dcs-breadcrumb span:last-child {
+  color: var(--dcs-cyan);
+}
+
+.dcs-hero-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
+  align-items: center;
+  gap: 35px;
+}
+
+.dcs-page h1 {
+  font-size: clamp(38px, 4.6vw, 65px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+}
+
+.dcs-page h1 > span {
+  display: block;
+  margin-top: 4px;
+}
+
+.dcs-page .dcs-hero-description {
+  max-width: 540px;
+  margin-top: 18px;
+  color: var(--dcs-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dcs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.dcs-button,
+.dcs-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 17px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.dcs-button {
+  color: white;
+  background: linear-gradient(
+    110deg,
+    #00a8df,
+    #0066ff
+  );
+}
+
+.dcs-outline-button {
+  border: 1px solid #ffffff18;
+  background: #ffffff04;
+  color: #c4d5e4;
+}
+
+/* ========================================
+   HERO CAPABILITIES VISUAL
+======================================== */
+
+.dcs-hero-visual {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--dcs-border);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #0a2033,
+    #061421
+  );
+}
+
+.dcs-visual-header,
+.dcs-visual-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #7892aa;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.dcs-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dcs-cyan);
+}
+
+.dcs-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dcs-cyan);
+}
+
+.dcs-visual-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 17px 0;
+}
+
+.dcs-visual-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 105px;
+  padding: 12px 7px;
+  border: 1px solid #00bfff18;
+  border-radius: 10px;
+  background: #0d2234;
+  color: #c4d5e4;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dcs-visual-item svg {
+  flex-shrink: 0;
+  color: var(--dcs-cyan);
+}
+
+.dcs-visual-footer {
+  padding-top: 12px;
+  border-top: 1px solid #ffffff0c;
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.dcs-heading {
+  max-width: 760px;
+  margin-bottom: 22px;
+}
+
+.dcs-heading p {
+  margin-top: 10px;
+  color: var(--dcs-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+#our-services {
+  scroll-margin-top: 110px;
+}
+
+/* ========================================
+   SERVICE CARDS
+======================================== */
+
+.dcs-services-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dcs-service-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    #0b1e30,
+    #071421
+  );
+  transition: border-color 0.2s ease;
+}
+
+.dcs-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dcs-icon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  border: 1px solid #00bfff25;
+  border-radius: 12px;
+  background: #00bfff0d;
+  color: var(--dcs-cyan);
+}
+
+.dcs-number {
+  color: #7892aa;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.dcs-service-card h3 {
+  margin-top: 18px;
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.dcs-service-card > p {
+  margin-top: 9px;
+  color: var(--dcs-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dcs-feature-list {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.dcs-feature-list > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #b7c9d9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dcs-feature-list svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--dcs-cyan);
+}
+
+.dcs-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  margin-bottom: 17px;
+}
+
+.dcs-technologies > span {
+  padding: 5px 8px;
+  border: 1px solid #ffffff0c;
+  border-radius: 5px;
+  background: #ffffff05;
+  color: #9fb6ca;
+  font-size: 10px;
+}
+
+.dcs-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff0e;
+  color: var(--dcs-cyan);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   ENGINEERING PRINCIPLES
+======================================== */
+
+.dcs-principles-section {
+  background: #06121f;
+  border-block: 1px solid #ffffff06;
+}
+
+.dcs-principles-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dcs-principle {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #ffffff10;
+  border-radius: 11px;
+  background: var(--dcs-panel);
+}
+
+.dcs-principle svg {
+  flex-shrink: 0;
+  color: var(--dcs-cyan);
+}
+
+.dcs-principle h3 {
+  margin-top: 13px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.dcs-principle p {
+  margin-top: 7px;
+  color: var(--dcs-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   INDIVIDUAL SERVICE HERO
+======================================== */
+
+.dcs-page .dcs-detail-tagline {
+  margin-top: 12px;
+  font-size: clamp(19px, 2.5vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.7px;
+}
+
+.dcs-detail-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 310px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--dcs-border);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle,
+      #0066ff20,
+      transparent 70%
+    ),
+    #071624;
+}
+
+.dcs-detail-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  aspect-ratio: 1;
+  border: 1px solid #00bfff25;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dcs-detail-orbit:nth-child(2) {
+  width: 220px;
+  border-style: dashed;
+}
+
+.dcs-detail-orbit:nth-child(3) {
+  width: 280px;
+  border-color: #00bfff12;
+}
+
+.dcs-detail-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 125px;
+  height: 125px;
+  border: 1px solid #00bfff40;
+  border-radius: 25px;
+  background: #0b2035;
+  color: var(--dcs-cyan);
+  box-shadow: 0 0 50px #0066ff25;
+}
+
+.dcs-detail-visual-label {
+  position: absolute;
+  bottom: 12px;
+  color: #7892aa;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* ========================================
+   SERVICE DETAIL CAPABILITIES
+======================================== */
+
+.dcs-detail-features {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dcs-detail-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--dcs-border);
+  border-radius: 10px;
+  background: var(--dcs-panel);
+}
+
+.dcs-detail-feature svg {
+  flex-shrink: 0;
+  color: var(--dcs-cyan);
+}
+
+.dcs-detail-feature h3 {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.dcs-detail-feature > span {
+  color: #52738f;
+  font-size: 10px;
+}
+
+/* ========================================
+   TECHNOLOGY STACK
+======================================== */
+
+.dcs-stack-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dcs-stack-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 65px;
+  padding: 15px;
+  border: 1px solid #ffffff10;
+  border-radius: 9px;
+  background: var(--dcs-panel);
+  color: #c4d5e4;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dcs-stack-item svg {
+  flex-shrink: 0;
+  color: var(--dcs-cyan);
+}
+
+/* ========================================
+   RELATED SERVICES
+======================================== */
+
+.dcs-related-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dcs-related-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--dcs-border);
+  border-radius: 10px;
+  background: var(--dcs-panel);
+  color: #f1f5f9;
+}
+
+.dcs-related-card > svg {
+  flex-shrink: 0;
+  color: var(--dcs-cyan);
+}
+
+.dcs-related-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.dcs-related-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dcs-related-card p {
+  margin-top: 5px;
+  color: var(--dcs-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   FINAL CTA
+======================================== */
+
+.dcs-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 28px;
+  border: 1px solid #00bfff30;
+  border-radius: 14px;
+  background: linear-gradient(
+    120deg,
+    #0b2032,
+    #061421
+  );
+}
+
+.dcs-cta p {
+  margin-top: 10px;
+  color: var(--dcs-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dcs-cta .dcs-button {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   HOVER & ACCESSIBILITY
+======================================== */
+
+@media (hover: hover) {
+  .dcs-service-card:hover,
+  .dcs-visual-item:hover,
+  .dcs-related-card:hover {
+    border-color: #00bfff60;
+  }
+
+  .dcs-button:hover {
+    box-shadow: 0 5px 25px #0066ff35;
+  }
+
+  .dcs-outline-button:hover {
+    color: var(--dcs-cyan);
+    border-color: #00bfff60;
+  }
+
+  .dcs-card-link:hover {
+    color: #a5efff;
+  }
+}
+
+.dcs-page a:focus-visible {
+  outline: 2px solid var(--dcs-cyan);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .dcs-hero-grid {
+    gap: 22px;
+  }
+
+  .dcs-services-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .dcs-principles-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .dcs-detail-features {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .dcs-stack-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .dcs-related-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+  .dcs-container {
+    width: calc(100% - 28px);
+  }
+
+  .dcs-section {
+    padding: 25px 0;
+  }
+
+  .dcs-hero {
+    padding: 95px 0 18px;
+  }
+
+  .dcs-breadcrumb {
+    margin-bottom: 17px;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .dcs-label {
+    margin-bottom: 9px;
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+
+  .dcs-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .dcs-page h1 {
+    font-size: clamp(30px, 8vw, 42px);
+    letter-spacing: -1.2px;
+    line-height: 1.15;
+  }
+
+  .dcs-page h2 {
+    font-size: clamp(24px, 6vw, 32px);
+    letter-spacing: -0.8px;
+  }
+
+  .dcs-page .dcs-hero-description {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .dcs-actions {
+    gap: 7px;
+    margin-top: 15px;
+  }
+
+  .dcs-button,
+  .dcs-outline-button {
+    min-height: 44px;
+    padding: 9px 12px;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .dcs-button svg,
+  .dcs-outline-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Hero visual */
+
+  .dcs-hero-visual {
+    padding: 12px;
+    border-radius: 11px;
+  }
+
+  .dcs-visual-header,
+  .dcs-visual-footer {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .dcs-visual-grid {
+    gap: 6px;
+    margin: 10px 0;
+  }
+
+  .dcs-visual-item {
+    min-height: 78px;
+    gap: 7px;
+    padding: 8px 4px;
+    font-size: 10px;
+    border-radius: 7px;
+  }
+
+  .dcs-visual-item svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .dcs-visual-footer {
+    padding-top: 9px;
+  }
+
+  /* Service cards */
+
+  .dcs-heading {
+    margin-bottom: 15px;
+  }
+
+  .dcs-heading p {
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .dcs-services-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dcs-service-card {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .dcs-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .dcs-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .dcs-number {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  .dcs-service-card h3 {
+    margin-top: 11px;
+    font-size: 15px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .dcs-service-card > p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .dcs-feature-list {
+    gap: 7px;
+    margin: 12px 0;
+  }
+
+  .dcs-feature-list > div {
+    gap: 5px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .dcs-feature-list svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .dcs-technologies {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .dcs-technologies > span {
+    padding: 4px 5px;
+    font-size: 9px;
+  }
+
+  .dcs-card-link {
+    min-height: 44px;
+    padding-top: 7px;
+    font-size: 11px;
+  }
+
+  .dcs-card-link svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Engineering principles */
+
+  .dcs-principles-grid {
+    gap: 8px;
+  }
+
+  .dcs-principle {
+    padding: 12px;
+    border-radius: 9px;
+  }
+
+  .dcs-principle svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .dcs-principle h3 {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .dcs-principle p {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Individual service pages */
+
+  .dcs-page .dcs-detail-tagline {
+    margin-top: 9px;
+    font-size: 20px;
+  }
+
+  .dcs-detail-visual {
+    height: 190px;
+    border-radius: 12px;
+  }
+
+  .dcs-detail-orbit {
+    width: 95px;
+  }
+
+  .dcs-detail-orbit:nth-child(2) {
+    width: 140px;
+  }
+
+  .dcs-detail-orbit:nth-child(3) {
+    width: 180px;
+  }
+
+  .dcs-detail-core {
+    width: 75px;
+    height: 75px;
+    border-radius: 16px;
+  }
+
+  .dcs-detail-core svg {
+    width: 43px;
+    height: 43px;
+  }
+
+  .dcs-detail-visual-label {
+    bottom: 8px;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+
+  .dcs-detail-features {
+    gap: 7px;
+  }
+
+  .dcs-detail-feature {
+    padding: 11px;
+    gap: 7px;
+    border-radius: 8px;
+  }
+
+  .dcs-detail-feature svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .dcs-detail-feature h3 {
+    font-size: 12px;
+  }
+
+  .dcs-detail-feature > span {
+    display: none;
+  }
+
+  /* Technology stack */
+
+  .dcs-stack-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .dcs-stack-item {
+    min-height: 47px;
+    padding: 10px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .dcs-stack-item svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Related services */
+
+  .dcs-related-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .dcs-related-card {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .dcs-related-card > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .dcs-related-card h3 {
+    font-size: 13px;
+  }
+
+  .dcs-related-card p {
+    font-size: 11px;
+  }
+
+  /* CTA */
+
+  .dcs-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    border-radius: 11px;
+  }
+
+  .dcs-cta p {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+
+  #our-services {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+  .dcs-container {
+    width: calc(100% - 24px);
+  }
+
+  .dcs-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dcs-service-card {
+    padding: 15px;
+  }
+
+  .dcs-feature-list > div {
+    font-size: 12px;
+  }
+
+  .dcs-service-card h3 {
+    font-size: 17px;
+  }
+
+  .dcs-number {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-page * {
+    transition: none;
+  }
+}
