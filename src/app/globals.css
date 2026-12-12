@@ -1414,3 +1414,248 @@ a {
     font-size: 9px;
   }
 }
+
+
+
+/* ==================================
+   WHY DEVCORE SYSTEM
+================================== */
+
+.dc-why {
+  position: relative;
+  padding: 75px 0;
+  background:
+    radial-gradient(
+      ellipse at 0% 50%,
+      rgba(0, 102, 255, 0.07),
+      transparent 50%
+    ),
+    #030d19;
+}
+
+.dc-why-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 55px;
+  max-width: 1280px;
+}
+
+.dc-why-intro {
+  min-width: 0;
+}
+
+.dc-why-intro h2 {
+  margin-top: 16px;
+  font-size: clamp(34px, 3.8vw, 58px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+
+.dc-why-intro h2 span {
+  background: linear-gradient(
+    110deg,
+    #a5efff,
+    #00bfff,
+    #0066ff
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dc-why-intro > p {
+  max-width: 440px;
+  margin-top: 20px;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dc-why-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: #39d5ff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dc-why-link svg {
+  transition: transform 0.3s ease;
+}
+
+.dc-why-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Capability cards */
+
+.dc-why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dc-why-card {
+  position: relative;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid rgba(100, 200, 255, 0.12);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    #0c2032,
+    #071522
+  );
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.dc-why-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.dc-why-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(0, 191, 255, 0.07);
+  border: 1px solid rgba(0, 191, 255, 0.15);
+  color: #39d5ff;
+}
+
+.dc-why-number {
+  color: #68869e;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.dc-why-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+}
+
+.dc-why-card p {
+  margin-top: 9px;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+@media (hover: hover) {
+  .dc-why-card:hover {
+    border-color: rgba(0, 191, 255, 0.45);
+    box-shadow: 0 8px 30px rgba(0, 191, 255, 0.06);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .dc-why-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .dc-why-intro > p {
+    max-width: 600px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .dc-why {
+    padding: 45px 0;
+  }
+
+  .dc-why-layout {
+    gap: 24px;
+  }
+
+  .dc-why-intro h2 {
+    margin-top: 12px;
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.12;
+  }
+
+  .dc-why-intro > p {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .dc-why-link {
+    margin-top: 12px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+
+  .dc-why-grid {
+    gap: 10px;
+  }
+
+  .dc-why-card {
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .dc-why-card-top {
+    margin-bottom: 12px;
+  }
+
+  .dc-why-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+  }
+
+  .dc-why-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .dc-why-number {
+    font-size: 9px;
+  }
+
+  .dc-why-card h3 {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .dc-why-card p {
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 340px) {
+  .dc-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-why-card,
+  .dc-why-link svg {
+    transition: none;
+  }
+}
