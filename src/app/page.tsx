@@ -5,6 +5,7 @@ import Portfolio from "@/components/home/Portfolio";
 import WhyDevCore from "@/components/home/WhyDevCore";
 import DevelopmentProcess from "@/components/home/DevelopmentProcess";
 import Industries from "@/components/home/Industries";
+import Technology from "@/components/home/Technology";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <WhyDevCore />
       <DevelopmentProcess />
       <Industries />
+      <Technology />
     </main>
   );
 }
