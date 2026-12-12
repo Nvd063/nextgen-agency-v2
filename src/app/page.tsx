@@ -6,6 +6,7 @@ import WhyDevCore from "@/components/home/WhyDevCore";
 import DevelopmentProcess from "@/components/home/DevelopmentProcess";
 import Industries from "@/components/home/Industries";
 import Technology from "@/components/home/Technology";
+import ProjectConsultation from "@/components/home/ProjectConsultation";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <DevelopmentProcess />
       <Industries />
       <Technology />
+      <ProjectConsultation />
     </main>
   );
 }
