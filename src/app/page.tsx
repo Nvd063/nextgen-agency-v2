@@ -4,6 +4,7 @@ import Services from "@/components/home/Services";
 import Portfolio from "@/components/home/Portfolio";
 import WhyDevCore from "@/components/home/WhyDevCore";
 import DevelopmentProcess from "@/components/home/DevelopmentProcess";
+import Industries from "@/components/home/Industries";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Portfolio />
       <WhyDevCore />
       <DevelopmentProcess />
+      <Industries />
     </main>
   );
 }
