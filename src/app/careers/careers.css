@@ -1,0 +1,949 @@
+/* =====================================
+   DEVCORE SYSTEM — CAREERS
+===================================== */
+
+.dcc-page {
+  --dcc-cyan: #39d5ff;
+  --dcc-muted: #94a3b8;
+  --dcc-panel: #0a1b2b;
+  --dcc-border: #00bfff20;
+
+  background: #030d19;
+  color: #f1f5f9;
+  padding-bottom: 35px;
+  overflow: clip;
+}
+
+.dcc-page * {
+  box-sizing: border-box;
+}
+
+.dcc-container {
+  width: calc(100% - 48px);
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.dcc-page h1,
+.dcc-page h2,
+.dcc-page h3,
+.dcc-page p {
+  margin: 0;
+}
+
+.dcc-page a {
+  text-decoration: none;
+}
+
+.dcc-page button,
+.dcc-page input,
+.dcc-page select,
+.dcc-page textarea {
+  font: inherit;
+}
+
+.dcc-page section[id] {
+  scroll-margin-top: 110px;
+}
+
+/* HERO */
+
+.dcc-hero {
+  padding: 135px 0 35px;
+  background: radial-gradient(
+    ellipse at 75% 20%,
+    #0066ff1c,
+    transparent 60%
+  );
+}
+
+.dcc-breadcrumb {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 25px;
+  color: var(--dcc-muted);
+  font-size: 11px;
+}
+
+.dcc-breadcrumb a {
+  color: var(--dcc-muted);
+}
+
+.dcc-breadcrumb span:last-child {
+  color: var(--dcc-cyan);
+}
+
+.dcc-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--dcc-cyan);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+}
+
+.dcc-label i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dcc-cyan);
+  box-shadow: 0 0 12px #00bfff60;
+}
+
+.dcc-hero h1 {
+  font-size: clamp(36px, 5vw, 65px);
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  font-weight: 750;
+}
+
+.dcc-hero h1 span {
+  display: block;
+}
+
+.dcc-hero h1 span,
+.dcc-section h2 span {
+  background: linear-gradient(
+    110deg,
+    #a5efff,
+    #00bfff,
+    #0066ff
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dcc-hero p {
+  max-width: 570px;
+  margin-top: 16px;
+  color: var(--dcc-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dcc-button,
+.dcc-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dcc-button {
+  border: 0;
+  color: white;
+  background: linear-gradient(
+    110deg,
+    #00b5e5,
+    #0066ff
+  );
+}
+
+.dcc-outline {
+  border: 1px solid var(--dcc-border);
+  color: var(--dcc-cyan);
+  background: #00bfff08;
+}
+
+.dcc-hero .dcc-button {
+  margin-top: 20px;
+}
+
+/* SECTIONS */
+
+.dcc-section {
+  padding: 30px 0;
+}
+
+.dcc-section h2 {
+  font-size: clamp(27px, 3.5vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+
+/* VALUES */
+
+.dcc-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.dcc-value {
+  padding: 22px;
+  border: 1px solid #ffffff10;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    #0d2133,
+    #081522
+  );
+}
+
+.dcc-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--dcc-border);
+  border-radius: 10px;
+  background: #00bfff0c;
+  color: var(--dcc-cyan);
+  flex-shrink: 0;
+}
+
+.dcc-value h3 {
+  margin-top: 17px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dcc-value p {
+  margin-top: 8px;
+  color: var(--dcc-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* JOBS */
+
+.dcc-jobs {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dcc-empty,
+.dcc-job {
+  padding: 20px;
+  border: 1px solid var(--dcc-border);
+  border-radius: 12px;
+  background: var(--dcc-panel);
+}
+
+.dcc-empty {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.dcc-empty > div:nth-child(2) {
+  flex: 1;
+}
+
+.dcc-empty h3,
+.dcc-job h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dcc-empty p,
+.dcc-job p {
+  margin-top: 7px;
+  color: var(--dcc-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dcc-empty .dcc-outline {
+  flex-shrink: 0;
+}
+
+.dcc-job summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dcc-job summary::-webkit-details-marker {
+  display: none;
+}
+
+.dcc-job summary > svg {
+  color: var(--dcc-cyan);
+  flex-shrink: 0;
+}
+
+.dcc-department {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--dcc-cyan);
+  font-size: 11px;
+}
+
+.dcc-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--dcc-muted);
+  font-size: 12px;
+}
+
+.dcc-job-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dcc-job-details {
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff12;
+}
+
+.dcc-job-details h3 {
+  margin-top: 15px;
+}
+
+.dcc-job-details ul {
+  padding-left: 18px;
+  color: var(--dcc-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.dcc-job-details .dcc-button {
+  margin-top: 12px;
+}
+
+/* APPLICATION */
+
+.dcc-application {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+  align-items: start;
+  gap: 35px;
+  padding: 28px;
+  border: 1px solid var(--dcc-border);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #0c2034,
+    #06121e
+  );
+}
+
+.dcc-application-copy {
+  padding: 20px 0;
+}
+
+.dcc-application-copy p {
+  margin-top: 15px;
+  color: var(--dcc-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dcc-form {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  background: #061420;
+}
+
+.dcc-form h3 {
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+
+.dcc-form > p {
+  margin-top: 7px;
+  color: var(--dcc-muted);
+  font-size: 12px;
+}
+
+.dcc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin-top: 20px;
+}
+
+.dcc-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #d4e1ee;
+  font-size: 12px;
+}
+
+.dcc-full {
+  grid-column: 1 / -1;
+}
+
+.dcc-form-grid input:not([type="file"]),
+.dcc-form-grid select,
+.dcc-form-grid textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #ffffff15;
+  border-radius: 7px;
+  outline: none;
+  background: #0d2030;
+  color: #f1f5f9;
+  font-size: 13px;
+  color-scheme: dark;
+}
+
+.dcc-form-grid input::placeholder,
+.dcc-form-grid textarea::placeholder {
+  color: #7892aa;
+}
+
+.dcc-form-grid textarea {
+  resize: vertical;
+}
+
+.dcc-form-grid input:focus,
+.dcc-form-grid select:focus,
+.dcc-form-grid textarea:focus {
+  border-color: #00bfff80;
+}
+
+/* CV UPLOAD */
+
+.dcc-form-grid .dcc-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 115px;
+  padding: 16px;
+  border: 1px dashed #00bfff50;
+  border-radius: 9px;
+  background: #00bfff06;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dcc-upload svg {
+  color: var(--dcc-cyan);
+}
+
+.dcc-upload strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #d8e9f6;
+  font-size: 12px;
+}
+
+.dcc-upload span {
+  color: var(--dcc-muted);
+  font-size: 10px;
+}
+
+.dcc-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dcc-upload:focus-within {
+  outline: 2px solid var(--dcc-cyan);
+}
+
+.dcc-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 15px;
+  color: var(--dcc-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.dcc-consent input {
+  flex-shrink: 0;
+  accent-color: #00bfff;
+}
+
+.dcc-submit {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.dcc-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.dcc-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dcc-status.success {
+  color: #6ee7b7;
+  background: #10b98112;
+}
+
+.dcc-status.error {
+  color: #fca5a5;
+  background: #ef444412;
+}
+
+.dcc-spinner {
+  animation: dcc-spin 0.8s linear infinite;
+}
+
+@keyframes dcc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dcc-page a:focus-visible,
+.dcc-page button:focus-visible {
+  outline: 2px solid var(--dcc-cyan);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .dcc-value:hover,
+  .dcc-job:hover {
+    border-color: #00bfff50;
+  }
+
+  .dcc-button:hover {
+    box-shadow: 0 5px 25px #0066ff30;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .dcc-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dcc-application {
+    gap: 20px;
+    padding: 20px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .dcc-page {
+    padding-bottom: 20px;
+  }
+
+  .dcc-container {
+    width: calc(100% - 28px);
+  }
+
+  .dcc-hero {
+    padding: 95px 0 18px;
+  }
+
+  .dcc-breadcrumb {
+    margin-bottom: 18px;
+    font-size: 10px;
+  }
+
+  .dcc-label {
+    margin-bottom: 9px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .dcc-hero h1 {
+    font-size: clamp(30px, 8vw, 40px);
+    letter-spacing: -1.3px;
+  }
+
+  .dcc-hero p {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .dcc-hero .dcc-button {
+    margin-top: 14px;
+  }
+
+  .dcc-section {
+    padding: 20px 0;
+  }
+
+  .dcc-section h2 {
+    font-size: clamp(25px, 6vw, 32px);
+    letter-spacing: -0.8px;
+  }
+
+  .dcc-values {
+    gap: 8px;
+    margin-top: 15px;
+  }
+
+  .dcc-value {
+    padding: 13px;
+    border-radius: 9px;
+  }
+
+  .dcc-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .dcc-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .dcc-value h3 {
+    margin-top: 11px;
+    font-size: 13px;
+  }
+
+  .dcc-value p {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .dcc-jobs {
+    margin-top: 13px;
+  }
+
+  .dcc-empty,
+  .dcc-job {
+    padding: 15px;
+    border-radius: 9px;
+  }
+
+  .dcc-empty {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .dcc-empty h3,
+  .dcc-job h3 {
+    font-size: 15px;
+  }
+
+  .dcc-empty p,
+  .dcc-job p {
+    font-size: 12px;
+  }
+
+  .dcc-application {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 14px;
+    border-radius: 12px;
+  }
+
+  .dcc-application-copy {
+    padding: 5px;
+  }
+
+  .dcc-application-copy p {
+    margin-top: 9px;
+    font-size: 12px;
+  }
+
+  .dcc-form {
+    padding: 13px;
+    border-radius: 9px;
+  }
+
+  .dcc-form h3 {
+    font-size: 20px;
+  }
+
+  .dcc-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .dcc-form-grid input:not([type="file"]),
+  .dcc-form-grid select,
+  .dcc-form-grid textarea {
+    font-size: 16px;
+  }
+
+  .dcc-form-grid .dcc-upload {
+    min-height: 100px;
+  }
+
+  .dcc-button,
+  .dcc-outline {
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .dcc-container {
+    width: calc(100% - 22px);
+  }
+
+  .dcc-value {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcc-spinner {
+    animation: none;
+  }
+}
+
+/* CAREERS — JOB LISTINGS */
+
+.dcc-listings {
+  margin-top: 22px;
+}
+
+.dcc-job-filters,
+.dcc-status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.dcc-job-filters button,
+.dcc-status-filters button {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #ffffff15;
+  border-radius: 8px;
+  background: #0a1b2b;
+  color: #94a3b8;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.dcc-job-filters button.active,
+.dcc-status-filters button.active {
+  border-color: #00bfff50;
+  background: #00bfff12;
+  color: #39d5ff;
+}
+
+.dcc-status-filters {
+  margin-top: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ffffff10;
+}
+
+.dcc-status-filters button {
+  background: transparent;
+  font-size: 11px;
+}
+
+.dcc-job {
+  background: linear-gradient(
+    110deg,
+    #0c2031,
+    #081521
+  );
+}
+
+.dcc-job-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.dcc-job-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dcc-job-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dcc-job-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.dcc-job-badge.open {
+  color: #6ee7b7;
+  background: #10b98112;
+  border-color: #10b98130;
+}
+
+.dcc-job-badge.closed {
+  color: #94a3b8;
+  background: #94a3b810;
+  border-color: #94a3b820;
+}
+
+.dcc-deadline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.dcc-job-chevron {
+  color: #39d5ff;
+  transition: transform 0.2s;
+}
+
+.dcc-job[open] .dcc-job-chevron {
+  transform: rotate(180deg);
+}
+
+.dcc-job-closed {
+  background: #081420;
+  border-color: #ffffff0d;
+}
+
+.dcc-closed-message {
+  display: inline-block;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  .dcc-listings {
+    margin-top: 14px;
+  }
+
+  .dcc-job-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 6px;
+  }
+
+  .dcc-job-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dcc-job-filters button {
+    flex-shrink: 0;
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .dcc-status-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .dcc-status-filters button {
+    padding: 8px 4px;
+    font-size: 10px;
+  }
+
+  .dcc-job {
+    padding: 13px;
+  }
+
+  .dcc-job summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .dcc-job h3 {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .dcc-department {
+    font-size: 10px;
+  }
+
+  .dcc-job-meta {
+    font-size: 11px;
+    gap: 10px;
+    margin-top: 7px;
+  }
+
+  .dcc-job-side {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 9px;
+    border-top: 1px solid #ffffff0d;
+  }
+
+  .dcc-job-badge {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+
+  .dcc-deadline {
+    font-size: 10px;
+  }
+
+  .dcc-job-chevron {
+    margin-left: auto;
+  }
+
+  .dcc-job-details ul {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcc-job-chevron,
+  .dcc-job-filters button,
+  .dcc-status-filters button {
+    transition: none;
+  }
+}

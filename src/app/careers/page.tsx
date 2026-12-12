@@ -1,0 +1,147 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import JobListings from "@/components/careers/JobListings";
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Code2,
+  Globe,
+  TrendingUp,
+  Briefcase,
+  MapPin,
+} from "lucide-react";
+
+import CareersForm from "@/components/careers/CareersForm";
+import { jobs } from "@/data/jobs";
+
+import "./careers.css";
+
+export const metadata: Metadata = {
+  title: "Careers | DevCore System",
+  description:
+    "Explore career opportunities at DevCore System and help build the future of technology.",
+};
+
+const values = [
+  {
+    icon: BrainCircuit,
+    title: "Think Beyond",
+    description:
+      "Explore emerging technologies and solve meaningful challenges.",
+  },
+  {
+    icon: Code2,
+    title: "Build With Purpose",
+    description: "Create digital products that deliver real business value.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Keep Growing",
+    description:
+      "Develop your skills through continuous learning and innovation.",
+  },
+  {
+    icon: Globe,
+    title: "Global Mindset",
+    description: "Bring fresh perspectives to technology and collaboration.",
+  },
+];
+
+export default function CareersPage() {
+  return (
+    <main className="dcc-page">
+      <section className="dcc-hero">
+        <div className="dcc-container">
+          <nav className="dcc-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span>/</span>
+            <span>Careers</span>
+          </nav>
+
+          <div className="dcc-label">
+            <i /> BUILD YOUR FUTURE
+          </div>
+
+          <h1>
+            Great minds.
+            <span>Greater possibilities.</span>
+          </h1>
+
+          <p>
+            Join a technology-driven environment where curiosity, creativity and
+            engineering come together to build what&apos;s next.
+          </p>
+
+          <a href="#open-positions" className="dcc-button">
+            Explore Opportunities
+            <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </section>
+
+      <section className="dcc-section">
+        <div className="dcc-container">
+          <div className="dcc-label">
+            <i /> OUR MINDSET
+          </div>
+
+          <h2>
+            More than work.
+            <span> Meaningful impact.</span>
+          </h2>
+
+          <div className="dcc-values">
+            {values.map((item) => (
+              <article className="dcc-value" key={item.title}>
+                <div className="dcc-icon">
+                  <item.icon size={23} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="dcc-section" id="open-positions">
+        <div className="dcc-container">
+          <div className="dcc-label">
+            <i /> CAREER OPPORTUNITIES
+          </div>
+
+          <h2>
+            Find your <span>next challenge.</span>
+          </h2>
+
+          <JobListings jobs={jobs} />
+        </div>
+      </section>
+
+      <section className="dcc-section" id="apply">
+        <div className="dcc-container">
+          <div className="dcc-application">
+            <div className="dcc-application-copy">
+              <div className="dcc-label">
+                <i /> YOUR NEXT MOVE
+              </div>
+
+              <h2>
+                Let&apos;s build
+                <span> the future together.</span>
+              </h2>
+
+              <p>
+                Tell us about yourself, share your expertise and submit your CV.
+                We will review your profile for relevant opportunities.
+              </p>
+            </div>
+
+            <CareersForm jobs={jobs} />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
