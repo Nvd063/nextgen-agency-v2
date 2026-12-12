@@ -1,0 +1,548 @@
+.dccn-page {
+  min-height: 100vh;
+  padding-top: 125px;
+  background: #030d19;
+  color: #edf6ff;
+}
+
+.dccn-page * {
+  box-sizing: border-box;
+}
+
+.dccn-container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.dccn-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 0 50px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #0066ff18,
+      transparent 65%
+    );
+}
+
+.dccn-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #39d5ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dccn-label i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00bfff;
+  box-shadow: 0 0 14px #00bfff80;
+}
+
+.dccn-hero .dccn-label {
+  justify-content: center;
+}
+
+.dccn-hero h1 {
+  margin: 20px 0 15px;
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 700;
+  letter-spacing: -3px;
+  line-height: 1.08;
+}
+
+.dccn-hero h1 span,
+.dccn-information h2 span {
+  background: linear-gradient(
+    100deg,
+    #8cecff,
+    #00bfff,
+    #0066ff
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.dccn-hero p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #91a5b9;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dccn-main {
+  padding: 25px 0 80px;
+}
+
+.dccn-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr)
+                         minmax(0, 1.15fr);
+  gap: 60px;
+  align-items: start;
+}
+
+.dccn-information {
+  padding: 25px 0;
+  min-width: 0;
+}
+
+.dccn-information h2 {
+  margin: 17px 0;
+  font-size: clamp(30px, 3.5vw, 45px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+}
+
+.dccn-intro {
+  max-width: 420px;
+  font-size: 14px;
+  color: #91a5b9;
+  line-height: 1.8;
+}
+
+.dccn-info-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.dccn-info-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  background: #0a1928;
+  border: 1px solid #ffffff0d;
+  border-radius: 12px;
+}
+
+.dccn-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  color: #39d5ff;
+  background: #00bfff0c;
+  border: 1px solid #00bfff22;
+  border-radius: 11px;
+}
+
+.dccn-info-item h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.dccn-info-item p {
+  font-size: 12px;
+  color: #91a5b9;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dccn-quick-links {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dccn-quick-links a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 3px;
+  color: #39d5ff;
+  border-bottom: 1px solid #ffffff0c;
+  text-decoration: none;
+}
+
+.dccn-quick-links a div {
+  flex: 1;
+  min-width: 0;
+}
+
+.dccn-quick-links strong {
+  display: block;
+  color: #e5f1ff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dccn-quick-links small {
+  display: block;
+  color: #91a5b9;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.dccn-form-card {
+  min-width: 0;
+  padding: 32px;
+  border: 1px solid #ffffff12;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #0b1d2d,
+    #07121f
+  );
+}
+
+.dccn-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 27px;
+}
+
+.dccn-form-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+}
+
+.dccn-form-heading p {
+  margin: 5px 0 0;
+  color: #91a5b9;
+  font-size: 13px;
+}
+
+.dccn-form {
+  display: grid;
+  gap: 19px;
+}
+
+.dccn-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.dccn-form label {
+  display: block;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d6e4f0;
+}
+
+.dccn-form label > span {
+  color: #39d5ff;
+}
+
+.dccn-form input,
+.dccn-form select,
+.dccn-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+  padding: 13px 14px;
+  border: 1px solid #ffffff14;
+  border-radius: 9px;
+  background: #0d2030;
+  color: #e7f3ff;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  color-scheme: dark;
+  transition: border-color 0.2s;
+}
+
+.dccn-form input,
+.dccn-form select {
+  height: 47px;
+}
+
+.dccn-form textarea {
+  min-height: 125px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.dccn-form input::placeholder,
+.dccn-form textarea::placeholder {
+  color: #71869b;
+}
+
+.dccn-form input:focus,
+.dccn-form select:focus,
+.dccn-form textarea:focus {
+  border-color: #00bfff90;
+}
+
+.dccn-form input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0d2030 inset;
+  -webkit-text-fill-color: #e7f3ff;
+  caret-color: #e7f3ff;
+}
+
+.dccn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(
+    100deg,
+    #00bfff,
+    #0066ff
+  );
+  color: white;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.dccn-submit svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+
+.dccn-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.dccn-form-note {
+  margin: -7px 0 0;
+  text-align: center;
+  color: #8195a9;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.dccn-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dccn-feedback svg {
+  flex-shrink: 0;
+}
+
+.dccn-feedback.success {
+  color: #6ee7b7;
+  background: #10b98112;
+  border: 1px solid #10b98130;
+}
+
+.dccn-feedback.error {
+  color: #fca5a5;
+  background: #ef444412;
+  border: 1px solid #ef444430;
+}
+
+.dccn-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.dccn-spinner {
+  animation: dccn-spin 0.8s linear infinite;
+}
+
+@keyframes dccn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .dccn-grid {
+    gap: 28px;
+  }
+
+  .dccn-form-card {
+    padding: 24px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .dccn-page {
+    padding-top: 85px;
+  }
+
+  .dccn-container {
+    width: calc(100% - 30px);
+  }
+
+  .dccn-hero {
+    padding: 30px 0 23px;
+  }
+
+  .dccn-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .dccn-hero h1 {
+    font-size: clamp(28px, 8vw, 40px);
+    letter-spacing: -1.3px;
+    margin: 13px 0 10px;
+  }
+
+  .dccn-hero p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .dccn-main {
+    padding: 10px 0 35px;
+  }
+
+  .dccn-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 23px;
+  }
+
+  .dccn-information {
+    padding: 0;
+  }
+
+  .dccn-information h2 {
+    font-size: 28px;
+    letter-spacing: -1px;
+    margin: 12px 0;
+  }
+
+  .dccn-information h2 br {
+    display: none;
+  }
+
+  .dccn-intro {
+    font-size: 12px;
+  }
+
+  .dccn-info-list {
+    margin-top: 16px;
+    gap: 7px;
+  }
+
+  .dccn-info-item {
+    padding: 11px;
+    gap: 10px;
+    border-radius: 9px;
+  }
+
+  .dccn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .dccn-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .dccn-info-item h3 {
+    font-size: 12px;
+  }
+
+  .dccn-info-item p {
+    font-size: 11px;
+  }
+
+  .dccn-quick-links {
+    margin-top: 8px;
+    gap: 0;
+  }
+
+  .dccn-quick-links a {
+    padding: 11px 3px;
+  }
+
+  .dccn-form-card {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .dccn-form-heading {
+    gap: 10px;
+    margin-bottom: 19px;
+  }
+
+  .dccn-form-heading h2 {
+    font-size: 20px;
+  }
+
+  .dccn-form-heading p {
+    font-size: 11px;
+  }
+
+  .dccn-form {
+    gap: 14px;
+  }
+
+  .dccn-form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .dccn-form input,
+  .dccn-form select,
+  .dccn-form textarea {
+    font-size: 16px;
+    padding: 10px 11px;
+    margin-top: 6px;
+  }
+
+  .dccn-form input,
+  .dccn-form select {
+    height: 44px;
+  }
+
+  .dccn-form textarea {
+    min-height: 110px;
+  }
+
+  .dccn-submit {
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  .dccn-form-note {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dccn-spinner {
+    animation: none;
+  }
+
+  .dccn-form input,
+  .dccn-form select,
+  .dccn-form textarea,
+  .dccn-submit {
+    transition: none;
+  }
+}
