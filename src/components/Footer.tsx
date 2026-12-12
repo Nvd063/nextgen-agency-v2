@@ -80,12 +80,17 @@ export default function Footer() {
           <div className="dc-footer-brand">
             <Link href="/" className="dc-footer-logo">
               <Image
-                src="/images/logo/logo.webp"
+                src="/images/logo.webp"
                 alt="DevCore System"
-                width={180}
-                height={55}
+                width={48}
+                height={48}
                 className="dc-footer-logo-image"
               />
+
+              <div className="dc-footer-brand-name">
+                <strong>DEVCORE</strong>
+                <span>SYSTEM</span>
+              </div>
             </Link>
 
             <p>
