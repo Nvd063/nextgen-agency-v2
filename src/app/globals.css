@@ -87,3 +87,412 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================
+   PREMIUM NAVIGATION
+========================= */
+
+.dc-navbar {
+  position: fixed;
+  z-index: 100;
+  top: 20px;
+  left: 0;
+  right: 0;
+  width: min(1500px, calc(100% - 48px));
+  margin-inline: auto;
+  min-height: 76px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(5, 18, 35, 0.68);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(148, 210, 255, 0.2);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.dc-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.dc-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.dc-brand > span {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.dc-brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 5px;
+  margin-top: 5px;
+  color: #83cfff;
+}
+
+.dc-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 34px);
+}
+
+.dc-desktop-nav a {
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c3d0e2;
+  transition: color 0.3s ease;
+}
+
+.dc-desktop-nav a:hover,
+.dc-desktop-nav a.active {
+  color: #43d9ff;
+}
+
+.dc-desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+  width: 100%;
+  height: 2px;
+  background: #00bfff;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.dc-desktop-nav a:hover::after,
+.dc-desktop-nav a.active::after {
+  transform: scaleX(1);
+}
+
+.dc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dc-talk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #00bfff, #0066ff);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #001324;
+  transition: 0.3s ease;
+}
+
+.dc-talk:hover {
+  box-shadow: 0 0 30px #00bfff55;
+  transform: translateY(-2px);
+}
+
+.dc-menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff25;
+  background: #ffffff0a;
+  border-radius: 12px;
+  color: white;
+}
+
+.dc-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow-y: auto;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #003a65,
+      transparent 60%
+    ),
+    #030d19;
+  padding: 130px 7% 50px;
+}
+
+.dc-menu-links {
+  max-width: 800px;
+  margin: auto;
+}
+
+.dc-menu-links a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid #ffffff18;
+  font-size: clamp(28px, 6vw, 55px);
+  font-weight: 600;
+}
+
+.dc-menu-links small {
+  font-size: 12px;
+  color: #00bfff;
+}
+
+.dc-menu-links svg {
+  margin-left: auto;
+  color: #00bfff;
+}
+
+/* =========================
+   CINEMATIC HERO
+========================= */
+
+.dc-hero {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+  background: #030d19;
+}
+
+.dc-hero-visual {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+
+.dc-hero-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.dc-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    to bottom,
+    rgba(3, 13, 25, 0.1),
+    transparent 55%,
+    rgba(3, 13, 25, 0.85)
+  );
+}
+
+.dc-hero-content {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 85px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.dc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8edfff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.dc-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 14px #00d9ff;
+  animation: dc-pulse 2s infinite;
+}
+
+@keyframes dc-pulse {
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 25px #00d9ff;
+  }
+}
+
+.dc-hero-copy h2 {
+  margin-top: 12px;
+  font-size: clamp(32px, 4.5vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.dc-hero-copy h2 span {
+  color: #36d3ff;
+}
+
+.dc-hero-copy p {
+  margin-top: 14px;
+  color: #b1c9dc;
+  font-size: clamp(12px, 1.2vw, 16px);
+}
+
+.dc-hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 18px 26px;
+  border: 1px solid #55caff66;
+  background: #0c355a66;
+  backdrop-filter: blur(15px);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.dc-hero-cta:hover {
+  background: #0066ff;
+  box-shadow: 0 0 35px #00bfff55;
+  transform: translateY(-4px);
+}
+
+.dc-scroll {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b8d9ef;
+  font-size: 9px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.dc-scroll svg {
+  animation: dc-scroll-bounce 2s infinite;
+}
+
+@keyframes dc-scroll-bounce {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+  .dc-desktop-nav {
+    display: none;
+  }
+
+  .dc-menu-button {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .dc-navbar {
+    top: 12px;
+    width: calc(100% - 24px);
+    min-height: 64px;
+    padding: 8px 12px;
+    gap: 8px;
+    border-radius: 16px;
+  }
+
+  .dc-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dc-brand {
+    gap: 6px;
+  }
+
+  .dc-brand > span {
+    font-size: 13px;
+  }
+
+  .dc-brand small {
+    font-size: 7px;
+    letter-spacing: 3px;
+  }
+
+  .dc-talk {
+    padding: 10px 12px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .dc-menu-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .dc-hero-visual {
+    background: radial-gradient(
+      ellipse at center,
+      #052c50,
+      #030d19 75%
+    );
+  }
+
+  .dc-hero-image {
+    object-fit: contain;
+    object-position: center 40%;
+  }
+
+  .dc-hero-content {
+    left: 20px;
+    right: 20px;
+    bottom: 65px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .dc-hero-copy h2 {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+
+  .dc-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .dc-hero-cta {
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .dc-talk {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-status-dot,
+  .dc-scroll svg {
+    animation: none;
+  }
+}

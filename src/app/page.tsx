@@ -1,10 +1,21 @@
+import Hero from "@/components/home/Hero";
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
-      <section className="relative flex min-h-screen items-center justify-center">
-        <h1 className="text-4xl font-bold tracking-tight text-primary md:text-7xl">
-          DevCore System
-        </h1>
+    <main>
+      <Hero />
+
+      <section
+        id="explore"
+        className="section-container py-24"
+      >
+        <p className="text-primary text-sm tracking-widest">
+          WHAT WE DO
+        </p>
+
+        <h2 className="mt-4 text-4xl font-bold md:text-6xl">
+          Engineering the future.
+        </h2>
       </section>
     </main>
   );
