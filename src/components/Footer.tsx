@@ -1,16 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ArrowUpRight, ArrowUp, Mail, Globe2 } from "lucide-react";
+
 import {
-  ArrowUpRight,
-  ArrowUp,
-  Mail,
-  Globe2,
-  Github,
-  Linkedin,
-  Instagram,
-  Facebook,
-} from "lucide-react";
+  FaGithub as Github,
+  FaLinkedinIn as Linkedin,
+  FaInstagram as Instagram,
+  FaFacebookF as Facebook,
+} from "react-icons/fa6";
 
 const companyLinks = [
   { name: "Home", href: "/" },
@@ -58,14 +56,11 @@ export default function Footer() {
   return (
     <footer className="dc-footer">
       <div className="dc-footer-container">
-
         {/* Top CTA */}
 
         <div className="dc-footer-top">
           <div>
-            <span className="dc-footer-kicker">
-              ENGINEERING THE FUTURE
-            </span>
+            <span className="dc-footer-kicker">ENGINEERING THE FUTURE</span>
 
             <h2>
               Great ideas deserve
@@ -73,10 +68,7 @@ export default function Footer() {
             </h2>
           </div>
 
-          <Link
-            href="/#consultation"
-            className="dc-footer-cta"
-          >
+          <Link href="/#consultation" className="dc-footer-cta">
             Let&apos;s Build Together
             <ArrowUpRight size={17} />
           </Link>
@@ -85,7 +77,6 @@ export default function Footer() {
         {/* Main footer */}
 
         <div className="dc-footer-grid">
-
           <div className="dc-footer-brand">
             <Link href="/" className="dc-footer-logo">
               <Image
@@ -98,10 +89,8 @@ export default function Footer() {
             </Link>
 
             <p>
-              Building intelligent software, scalable
-              digital solutions and meaningful
-              technology experiences for businesses
-              worldwide.
+              Building intelligent software, scalable digital solutions and
+              meaningful technology experiences for businesses worldwide.
             </p>
 
             <div className="dc-footer-socials">
@@ -125,10 +114,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav
-            className="dc-footer-column"
-            aria-label="Company links"
-          >
+          <nav className="dc-footer-column" aria-label="Company links">
             <h3>Company</h3>
 
             {companyLinks.map((link) => (
@@ -138,10 +124,7 @@ export default function Footer() {
             ))}
           </nav>
 
-          <nav
-            className="dc-footer-column"
-            aria-label="Services links"
-          >
+          <nav className="dc-footer-column" aria-label="Services links">
             <h3>Expertise</h3>
 
             {serviceLinks.map((service) => (
@@ -166,33 +149,22 @@ export default function Footer() {
               <span>Pakistan · Serving Worldwide</span>
             </div>
 
-            <Link
-              href="/#consultation"
-              className="dc-footer-contact-link"
-            >
+            <Link href="/#consultation" className="dc-footer-contact-link">
               Start a conversation
               <ArrowUpRight size={14} />
             </Link>
           </div>
-
         </div>
 
         {/* Copyright */}
 
         <div className="dc-footer-bottom">
-          <p>
-            © {new Date().getFullYear()} DevCore System.
-            All rights reserved.
-          </p>
+          <p>© 2026 DevCore System. All rights reserved.</p>
 
           <div className="dc-footer-legal">
-            <Link href="/privacy-policy">
-              Privacy Policy
-            </Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
 
-            <Link href="/terms">
-              Terms of Service
-            </Link>
+            <Link href="/terms">Terms of Service</Link>
           </div>
 
           <a
@@ -203,7 +175,6 @@ export default function Footer() {
             <ArrowUp size={15} />
           </a>
         </div>
-
       </div>
     </footer>
   );
