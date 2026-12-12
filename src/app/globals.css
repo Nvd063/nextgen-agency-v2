@@ -496,3 +496,564 @@ a {
     animation: none;
   }
 }
+
+/* ==================================
+   TECHNOLOGY MARQUEE
+================================== */
+
+.dc-tech-section {
+  position: relative;
+  padding: 34px 0;
+  overflow: hidden;
+  background: #030d19;
+  border-bottom: 1px solid #ffffff0c;
+}
+
+.dc-tech-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: #7993aa;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.dc-tech-label > span {
+  width: 40px;
+  height: 1px;
+  background: #00bfff50;
+}
+
+.dc-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.dc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dc-marquee-scroll 45s linear infinite;
+}
+
+.dc-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 65px;
+  padding-right: 65px;
+  flex-shrink: 0;
+}
+
+.dc-tech-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  color: #8ba4bb;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.dc-tech-item:hover {
+  color: #ffffff;
+}
+
+.dc-tech-symbol {
+  color: #00bfff;
+  font-size: 22px;
+}
+
+.dc-marquee:hover .dc-marquee-track,
+.dc-marquee:focus-within .dc-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes dc-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==================================
+   PREMIUM BENTO SERVICES
+================================== */
+
+.dc-services {
+  position: relative;
+  padding: 110px 0;
+  overflow: hidden;
+  scroll-margin-top: 100px;
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      #07345b35,
+      transparent 40%
+    ),
+    #030d19;
+}
+
+.dc-services-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 55px;
+}
+
+.dc-section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #39d5ff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.dc-section-label > span {
+  width: 8px;
+  height: 8px;
+  background: #00bfff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #00bfff;
+}
+
+.dc-services-heading h2 {
+  font-size: clamp(45px, 6vw, 94px);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.dc-services-heading h2 span {
+  background: linear-gradient(
+    100deg,
+    #a2edff,
+    #00bfff,
+    #0066ff
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dc-services-intro {
+  max-width: 410px;
+  padding-bottom: 5px;
+}
+
+.dc-services-intro p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #9bb0c4;
+}
+
+.dc-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #39d5ff;
+}
+
+.dc-text-link svg {
+  transition: transform 0.3s;
+}
+
+.dc-text-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Bento Grid */
+
+.dc-services-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dc-service-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+
+  position: relative;
+  grid-column: span 2;
+  min-width: 0;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid #7fcfff20;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    #0a2034,
+    #06121f 75%
+  );
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.dc-service-large {
+  grid-column: span 3;
+  min-height: 360px;
+}
+
+.dc-service-card:hover {
+  border-color: #00bfff80;
+  box-shadow: 0 0 35px #00bfff10;
+}
+
+.dc-service-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: inherit;
+  padding: 28px;
+  isolation: isolate;
+}
+
+.dc-card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    350px circle at var(--mouse-x) var(--mouse-y),
+    #00bfff20,
+    transparent 75%
+  );
+  transition: opacity 0.4s;
+}
+
+.dc-service-card:hover .dc-card-glow {
+  opacity: 1;
+}
+
+.dc-service-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.dc-service-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #00bfff12;
+  border: 1px solid #00bfff35;
+  color: #42d9ff;
+  transition: 0.4s;
+}
+
+.dc-service-card:hover .dc-service-icon {
+  background: #00bfff25;
+  box-shadow: 0 0 25px #00bfff25;
+}
+
+.dc-service-number {
+  color: #68839d;
+  font-size: 12px;
+  font-family: monospace;
+  letter-spacing: 2px;
+}
+
+/* Decorative animated visuals */
+
+.dc-card-visual {
+  position: absolute;
+  z-index: -2;
+  top: 35px;
+  right: -15px;
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  color: #00bfff;
+  opacity: 0.13;
+  pointer-events: none;
+  transition:
+    opacity 0.5s,
+    transform 0.7s;
+}
+
+.dc-service-large .dc-card-visual {
+  width: 280px;
+  height: 280px;
+  right: 15px;
+  top: 10px;
+}
+
+.dc-card-visual > svg {
+  filter: drop-shadow(0 0 20px #00bfff);
+}
+
+.dc-service-card:hover .dc-card-visual {
+  opacity: 0.3;
+  transform: scale(1.08) rotate(-8deg);
+}
+
+.dc-visual-ring {
+  position: absolute;
+  border: 1px solid #00bfff60;
+  border-radius: 50%;
+}
+
+.ring-one {
+  inset: 5%;
+  border-style: dashed;
+  animation: dc-ring-spin 35s linear infinite;
+}
+
+.ring-two {
+  inset: 17%;
+}
+
+.ring-three {
+  inset: 29%;
+  border-style: dashed;
+  animation: dc-ring-spin 25s linear infinite reverse;
+}
+
+.dc-visual-ai {
+  color: #7d83ff;
+}
+
+.dc-visual-design {
+  color: #b276ff;
+}
+
+.dc-visual-commerce {
+  color: #39ffd1;
+}
+
+.dc-visual-marketing {
+  color: #ff9f68;
+}
+
+@keyframes dc-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Card content */
+
+.dc-service-body {
+  margin-top: 55px;
+}
+
+.dc-service-body h3 {
+  font-size: clamp(23px, 2.2vw, 32px);
+  font-weight: 650;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.dc-service-body p {
+  max-width: 450px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #9bb0c4;
+}
+
+.dc-service-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.dc-service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dc-service-tags > span {
+  padding: 6px 10px;
+  border: 1px solid #ffffff15;
+  border-radius: 30px;
+  background: #ffffff05;
+  color: #a6c1d6;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.dc-service-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #00bfff40;
+  color: #40d8ff;
+  transition: 0.4s;
+}
+
+.dc-service-card:hover .dc-service-arrow {
+  background: #00bfff;
+  color: #03101e;
+  transform: rotate(8deg);
+}
+
+/* ==================================
+   RESPONSIVE SERVICES
+================================== */
+
+@media (max-width: 1100px) {
+  .dc-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dc-service-card,
+  .dc-service-large {
+    grid-column: span 1;
+    min-height: 320px;
+  }
+
+  .dc-service-card:last-child {
+    grid-column: span 2;
+  }
+
+  .dc-services-heading {
+    gap: 25px;
+  }
+
+  .dc-services-intro {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dc-tech-section {
+    padding: 26px 0;
+  }
+
+  .dc-tech-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+    gap: 8px;
+  }
+
+  .dc-tech-label > span {
+    width: 20px;
+  }
+
+  .dc-tech-item {
+    font-size: 18px;
+  }
+
+  .dc-marquee-group {
+    gap: 35px;
+    padding-right: 35px;
+  }
+
+  .dc-services {
+    padding: 65px 0;
+  }
+
+  .dc-services-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    gap: 20px;
+  }
+
+  .dc-services-heading h2 {
+    font-size: clamp(42px, 10vw, 65px);
+  }
+
+  .dc-services-intro {
+    max-width: 100%;
+  }
+
+  .dc-services-intro p {
+    font-size: 14px;
+  }
+
+  .dc-services-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dc-service-card,
+  .dc-service-large,
+  .dc-service-card:last-child {
+    grid-column: span 1;
+    min-height: 285px;
+    border-radius: 20px;
+  }
+
+  .dc-service-link {
+    padding: 22px;
+  }
+
+  .dc-service-body {
+    margin-top: 35px;
+  }
+
+  .dc-service-body h3 {
+    font-size: 25px;
+  }
+
+  .dc-service-body p {
+    font-size: 13px;
+  }
+
+  .dc-card-visual,
+  .dc-service-large .dc-card-visual {
+    width: 180px;
+    height: 180px;
+    right: -5px;
+    top: 10px;
+  }
+
+  .dc-card-visual > svg {
+    width: 85px;
+    height: 85px;
+  }
+
+  .dc-service-tags > span {
+    font-size: 9px;
+    padding: 5px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-marquee-track,
+  .dc-visual-ring {
+    animation: none;
+  }
+
+  .dc-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .dc-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
