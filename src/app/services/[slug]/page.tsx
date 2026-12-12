@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import {
   ArrowUpRight,
@@ -43,14 +44,10 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  const service = services.find(
-    (item) => item.slug === slug
-  );
+  const service = services.find((item) => item.slug === slug);
 
   if (!service) {
     return {
@@ -67,45 +64,46 @@ export async function generateMetadata({
 const process = [
   {
     title: "Discovery",
-    description:
-      "Understand your requirements, goals and business challenges.",
+    description: "Understand your requirements, goals and business challenges.",
     icon: Target,
   },
   {
     title: "Architecture",
-    description:
-      "Define the right technology and implementation strategy.",
+    description: "Define the right technology and implementation strategy.",
     icon: Workflow,
   },
   {
     title: "Development",
-    description:
-      "Engineer, integrate and test your solution.",
+    description: "Engineer, integrate and test your solution.",
     icon: ShieldCheck,
   },
   {
     title: "Deployment",
-    description:
-      "Launch, optimize and prepare your solution for growth.",
+    description: "Launch, optimize and prepare your solution for growth.",
     icon: Zap,
   },
 ];
 
-export default async function ServiceDetailPage({
-  params,
-}: Props) {
+export default function ServiceDetailPage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={<main className="dcs-page" style={{ minHeight: "70vh" }} />}
+    >
+      <ServiceDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ServiceDetailContent({ params }: Props) {
   const { slug } = await params;
 
-  const service = services.find(
-    (item) => item.slug === slug
-  );
+  const service = services.find((item) => item.slug === slug);
 
   if (!service) {
     notFound();
   }
 
-  const Icon =
-    icons[service.icon as keyof typeof icons];
+  const Icon = icons[service.icon as keyof typeof icons];
 
   const relatedServices = services
     .filter((item) => item.slug !== slug)
@@ -113,12 +111,10 @@ export default async function ServiceDetailPage({
 
   return (
     <main className="dcs-page">
-
       {/* SERVICE HERO */}
 
       <section className="dcs-hero">
         <div className="dcs-container">
-
           <nav className="dcs-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
@@ -128,9 +124,7 @@ export default async function ServiceDetailPage({
           </nav>
 
           <div className="dcs-hero-grid">
-
             <div>
-
               <div className="dcs-label">
                 <span />
                 DEVCORE EXPERTISE / {service.id}
@@ -140,40 +134,24 @@ export default async function ServiceDetailPage({
                 <span>{service.title}</span>
               </h1>
 
-              <h2 className="dcs-detail-tagline">
-                {service.tagline}
-              </h2>
+              <h2 className="dcs-detail-tagline">{service.tagline}</h2>
 
-              <p className="dcs-hero-description">
-                {service.overview}
-              </p>
+              <p className="dcs-hero-description">{service.overview}</p>
 
               <div className="dcs-actions">
-
-                <Link
-                  href="/#consultation"
-                  className="dcs-button"
-                >
+                <Link href="/#consultation" className="dcs-button">
                   Discuss Your Project
                   <ArrowUpRight size={17} />
                 </Link>
 
-                <Link
-                  href="/services"
-                  className="dcs-outline-button"
-                >
+                <Link href="/services" className="dcs-outline-button">
                   <ArrowLeft size={15} />
                   All Services
                 </Link>
-
               </div>
             </div>
 
-            <div
-              className="dcs-detail-visual"
-              aria-hidden="true"
-            >
-
+            <div className="dcs-detail-visual" aria-hidden="true">
               <div className="dcs-detail-orbit" />
               <div className="dcs-detail-orbit" />
               <div className="dcs-detail-orbit" />
@@ -185,9 +163,7 @@ export default async function ServiceDetailPage({
               <span className="dcs-detail-visual-label">
                 ENGINEERED FOR THE FUTURE
               </span>
-
             </div>
-
           </div>
         </div>
       </section>
@@ -196,9 +172,7 @@ export default async function ServiceDetailPage({
 
       <section className="dcs-section">
         <div className="dcs-container">
-
           <div className="dcs-heading">
-
             <div className="dcs-label">
               <span />
               OUR CAPABILITIES
@@ -208,28 +182,18 @@ export default async function ServiceDetailPage({
               What we
               <span> can build.</span>
             </h2>
-
           </div>
 
           <div className="dcs-detail-features">
-
             {service.features.map((feature, index) => (
-              <article
-                key={feature}
-                className="dcs-detail-feature"
-              >
-
+              <article key={feature} className="dcs-detail-feature">
                 <CheckCircle2 size={22} />
 
                 <h3>{feature}</h3>
 
-                <span>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
+                <span>{String(index + 1).padStart(2, "0")}</span>
               </article>
             ))}
-
           </div>
         </div>
       </section>
@@ -238,9 +202,7 @@ export default async function ServiceDetailPage({
 
       <section className="dcs-section dcs-principles-section">
         <div className="dcs-container">
-
           <div className="dcs-heading">
-
             <div className="dcs-label">
               <span />
               TECHNOLOGY ECOSYSTEM
@@ -252,25 +214,18 @@ export default async function ServiceDetailPage({
             </h2>
 
             <p>
-              Technologies selected according to
-              project requirements, architecture
-              and business objectives.
+              Technologies selected according to project requirements,
+              architecture and business objectives.
             </p>
-
           </div>
 
           <div className="dcs-stack-grid">
-
             {service.technologies.map((tech) => (
-              <div
-                key={tech}
-                className="dcs-stack-item"
-              >
+              <div key={tech} className="dcs-stack-item">
                 <Code2 size={20} />
                 <span>{tech}</span>
               </div>
             ))}
-
           </div>
         </div>
       </section>
@@ -279,9 +234,7 @@ export default async function ServiceDetailPage({
 
       <section className="dcs-section">
         <div className="dcs-container">
-
           <div className="dcs-heading">
-
             <div className="dcs-label">
               <span />
               OUR APPROACH
@@ -291,35 +244,25 @@ export default async function ServiceDetailPage({
               From concept
               <span> to execution.</span>
             </h2>
-
           </div>
 
           <div className="dcs-principles-grid">
-
             {process.map((item, index) => {
               const ProcessIcon = item.icon;
 
               return (
-                <article
-                  key={item.title}
-                  className="dcs-principle"
-                >
-
+                <article key={item.title} className="dcs-principle">
                   <div className="dcs-card-top">
                     <ProcessIcon size={25} />
-                    <span className="dcs-number">
-                      STEP / 0{index + 1}
-                    </span>
+                    <span className="dcs-number">STEP / 0{index + 1}</span>
                   </div>
 
                   <h3>{item.title}</h3>
 
                   <p>{item.description}</p>
-
                 </article>
               );
             })}
-
           </div>
         </div>
       </section>
@@ -328,9 +271,7 @@ export default async function ServiceDetailPage({
 
       <section className="dcs-section">
         <div className="dcs-container">
-
           <div className="dcs-heading">
-
             <div className="dcs-label">
               <span />
               EXPLORE MORE
@@ -340,14 +281,11 @@ export default async function ServiceDetailPage({
               Connected
               <span> capabilities.</span>
             </h2>
-
           </div>
 
           <div className="dcs-related-grid">
-
             {relatedServices.map((item) => {
-              const RelatedIcon =
-                icons[item.icon as keyof typeof icons];
+              const RelatedIcon = icons[item.icon as keyof typeof icons];
 
               return (
                 <Link
@@ -355,7 +293,6 @@ export default async function ServiceDetailPage({
                   href={`/services/${item.slug}`}
                   className="dcs-related-card"
                 >
-
                   <RelatedIcon size={25} />
 
                   <div>
@@ -364,11 +301,9 @@ export default async function ServiceDetailPage({
                   </div>
 
                   <ArrowRight size={17} />
-
                 </Link>
               );
             })}
-
           </div>
         </div>
       </section>
@@ -377,9 +312,7 @@ export default async function ServiceDetailPage({
 
       <section className="dcs-section">
         <div className="dcs-container">
-
           <div className="dcs-cta">
-
             <div>
               <div className="dcs-label">
                 <span />
@@ -392,23 +325,18 @@ export default async function ServiceDetailPage({
               </h2>
 
               <p>
-                Discuss your {service.title.toLowerCase()}
-                {" "}requirements with our team.
+                Discuss your {service.title.toLowerCase()} requirements with our
+                team.
               </p>
             </div>
 
-            <Link
-              href="/#consultation"
-              className="dcs-button"
-            >
+            <Link href="/#consultation" className="dcs-button">
               Start a Project
               <ArrowUpRight size={18} />
             </Link>
-
           </div>
         </div>
       </section>
-
     </main>
   );
 }
