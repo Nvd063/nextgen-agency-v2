@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import OfficeLocation from "@/components/contact/OfficeLocation";
+import { createSEO } from "@/lib/seo";
+
+export const metadata = createSEO({
+  title: "Contact Our Software Development Company in Lahore",
+
+  description:
+    "Contact DevCore System in Gulberg, Lahore, Pakistan, for professional software development, AI solutions, website development and digital transformation consultations.",
+
+  path: "/contact",
+});
 import {
   ArrowUpRight,
   Mail,
@@ -14,11 +24,6 @@ import ContactForm from "@/components/contact/ContactForm";
 
 import "./contact.css";
 
-export const metadata: Metadata = {
-  title: "Contact Us | DevCore System",
-  description:
-    "Connect with DevCore System for software development, AI automation, e-commerce and digital technology solutions.",
-};
 
 export default function ContactPage() {
   return (

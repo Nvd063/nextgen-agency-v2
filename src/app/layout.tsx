@@ -19,31 +19,64 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://devcoresystem.tech"),
 
   title: {
-    default: "DevCore System | Engineering Digital Experiences",
+    default:
+      "DevCore System | Software Development & AI Company in Lahore",
     template: "%s | DevCore System",
   },
 
   description:
-    "DevCore System delivers modern web development, mobile applications, custom software, AI automation and innovative digital solutions.",
+    "DevCore System is a software development company in Lahore, Pakistan, delivering web development, mobile applications, AI agents, business automation, Shopify development, CRM, ERP and custom software solutions worldwide.",
 
   applicationName: "DevCore System",
 
-  icons: {
-    icon: "/images/logo.webp",
-  },
+  authors: [
+    {
+      name: "DevCore System",
+      url: "https://devcoresystem.tech",
+    },
+  ],
 
-  openGraph: {
-    title: "DevCore System",
-    description: "Engineering exceptional digital experiences.",
-    url: "https://devcoresystem.tech",
-    siteName: "DevCore System",
-    images: ["/images/hero.webp"],
-    type: "website",
-  },
+  creator: "DevCore System",
+  publisher: "DevCore System",
+
+  category: "Technology",
 
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "DevCore System",
+    title:
+      "DevCore System | Software Development & AI Solutions",
+    description:
+      "Engineering intelligent software, scalable applications and digital solutions for businesses worldwide.",
+    url: "https://devcoresystem.tech",
+
+    images: [
+      {
+        url: "/images/hero.webp",
+        alt: "DevCore System Software Development Company",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "DevCore System | Software & AI Solutions",
+    description:
+      "Modern software development, artificial intelligence and digital transformation services.",
+    images: ["/images/hero.webp"],
   },
 };
 

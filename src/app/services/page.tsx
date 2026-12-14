@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { createSEO } from "@/lib/seo";
+
+export const metadata = createSEO({
+  title: "Software Development, AI & IT Services",
+
+  description:
+    "Explore professional IT services including full-stack web development, mobile applications, AI automation, e-commerce development, custom software, CRM, ERP, cloud computing and DevOps.",
+
+  path: "/services",
+});
 
 import {
   ArrowUpRight,
@@ -18,12 +28,6 @@ import {
 
 import { services } from "@/data/services";
 import "./services.css";
-
-export const metadata: Metadata = {
-  title: "Our Services | DevCore System",
-  description:
-    "Explore professional web development, mobile applications, AI agents, automation, e-commerce, custom software and cloud solutions by DevCore System.",
-};
 
 const icons = {
   web: Code2,

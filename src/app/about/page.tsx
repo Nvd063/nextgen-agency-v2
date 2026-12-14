@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { createSEO } from "@/lib/seo";
+
+export const metadata = createSEO({
+  title: "About Our Software Development Company",
+
+  description:
+    "Discover DevCore System, a Lahore-based technology company specializing in software engineering, artificial intelligence, digital transformation and scalable business solutions.",
+
+  path: "/about",
+});
 
 import {
   ArrowUpRight,
@@ -24,11 +34,6 @@ import {
 
 import "./about.css";
 
-export const metadata: Metadata = {
-  title: "About Us | DevCore System",
-  description:
-    "Discover DevCore System, a technology-driven software development company delivering modern web applications, AI automation, e-commerce and scalable digital solutions.",
-};
 
 const capabilities = [
   {

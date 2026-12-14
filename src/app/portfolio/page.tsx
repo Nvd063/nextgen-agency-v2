@@ -4,14 +4,20 @@ import { ArrowUpRight } from "lucide-react";
 
 import PortfolioGrid from "@/components/portfolio/PortfolioGrid";
 import { projects } from "@/data/projects";
-
 import "./portfolio.css";
 
-export const metadata: Metadata = {
-  title: "Portfolio | DevCore System",
+import { createSEO } from "@/lib/seo";
+
+export const metadata = createSEO({
+  title: "Software Development Portfolio & Projects",
+
   description:
-    "Explore digital experiences across e-commerce, web development, mobile applications, enterprise software and artificial intelligence.",
-};
+    "Explore software development projects and digital references across web development, Shopify e-commerce, mobile applications, artificial intelligence, CRM and ERP systems.",
+
+  path: "/portfolio",
+});
+
+
 
 export default function PortfolioPage() {
   return (

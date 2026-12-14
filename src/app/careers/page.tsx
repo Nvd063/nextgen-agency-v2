@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JobListings from "@/components/careers/JobListings";
+import { createSEO } from "@/lib/seo";
+
+export const metadata = createSEO({
+  title: "Software Engineering & IT Careers in Lahore",
+
+  description:
+    "Explore career opportunities at DevCore System in software engineering, web development, artificial intelligence, digital marketing and business development.",
+
+  path: "/careers",
+});
 import {
   ArrowUpRight,
   BrainCircuit,
@@ -16,11 +26,6 @@ import { jobs } from "@/data/jobs";
 
 import "./careers.css";
 
-export const metadata: Metadata = {
-  title: "Careers | DevCore System",
-  description:
-    "Explore career opportunities at DevCore System and help build the future of technology.",
-};
 
 const values = [
   {
