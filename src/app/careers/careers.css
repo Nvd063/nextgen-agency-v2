@@ -1068,3 +1068,67 @@
     font-size: 13px;
   }
 }
+
+/* Job detail navigation */
+
+.dcc-job-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.dcc-job-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid rgba(0, 191, 255, 0.2);
+  border-radius: 10px;
+  color: #38cfff;
+  background: rgba(0, 191, 255, 0.04);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.dcc-job-view:hover {
+  background: rgba(0, 191, 255, 0.1);
+  border-color: #00bfff;
+  color: #fff;
+}
+
+.dcc-job-view:focus-visible {
+  outline: 2px solid #00bfff;
+  outline-offset: 4px;
+}
+
+.dcc-job-badge:not(.open):not(.closed) {
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .dcc-job-actions {
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .dcc-job-view {
+    padding: 10px 13px;
+    font-size: 11px;
+    gap: 7px;
+  }
+
+  .dcc-job-actions .dcc-button {
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+
+  .dcc-job-actions .dcc-closed-message {
+    width: 100%;
+    font-size: 11px;
+  }
+}

@@ -1,5 +1,7 @@
+
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import {
@@ -58,8 +60,10 @@ export default function JobListings({
   return (
     <div className="dcc-listings">
 
-      <div className="dcc-job-filters">
-
+      <div
+        className="dcc-job-filters"
+        aria-label="Filter by department"
+      >
         {categories.map((item) => (
           <button
             key={item}
@@ -71,11 +75,12 @@ export default function JobListings({
             {item}
           </button>
         ))}
-
       </div>
 
-      <div className="dcc-status-filters">
-
+      <div
+        className="dcc-status-filters"
+        aria-label="Filter by application status"
+      >
         {[
           ["all", "All Positions"],
           ["open", "Open Positions"],
@@ -91,7 +96,6 @@ export default function JobListings({
             {label}
           </button>
         ))}
-
       </div>
 
       <div className="dcc-jobs">
@@ -108,7 +112,6 @@ export default function JobListings({
                   : ""
               }`}
             >
-
               <summary>
 
                 <div className="dcc-job-main">
@@ -139,10 +142,15 @@ export default function JobListings({
 
                   <span
                     className={`dcc-job-badge ${
-                      available ? "open" : "closed"
+                      now === null
+                        ? ""
+                        : available
+                          ? "open"
+                          : "closed"
                     }`}
                   >
                     <i />
+
                     {now === null
                       ? "Checking..."
                       : available
@@ -155,14 +163,18 @@ export default function JobListings({
                       <CalendarDays size={13} />
 
                       Apply by{" "}
-                      {new Date(
-                        `${job.deadline}T12:00:00+05:00`
-                      ).toLocaleDateString("en-GB", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                        timeZone: "Asia/Karachi",
-                      })}
+
+                      <time dateTime={job.deadline}>
+                        {new Date(
+                          `${job.deadline}T12:00:00+05:00`
+                        ).toLocaleDateString("en-GB", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                          timeZone: "Asia/Karachi",
+                        })}
+                      </time>
+
                     </span>
                   )}
 
@@ -187,31 +199,50 @@ export default function JobListings({
                   ))}
                 </ul>
 
-                {available ? (
-                  <a
-                    href="#apply"
-                    className="dcc-button"
-                    onClick={() => {
-                      const select =
-                        document.querySelector<HTMLSelectElement>(
-                          '#apply select[name="position"]'
-                        );
+                <div className="dcc-job-actions">
 
-                      if (select) {
-                        select.value = job.title;
-                      }
-                    }}
+                  <Link
+                    href={`/careers/${job.id}`}
+                    className="dcc-job-view"
+                    aria-label={`View ${job.title} job details`}
                   >
-                    Apply Now
+                    View Job Details
                     <ArrowUpRight size={15} />
-                  </a>
-                ) : (
-                  <span className="dcc-closed-message">
-                    {now === null
-                      ? "Checking availability..."
-                      : "Applications are closed."}
-                  </span>
-                )}
+                  </Link>
+
+                  {available ? (
+                    <a
+                      href="#apply"
+                      className="dcc-button"
+                      onClick={() => {
+                        const select =
+                          document.querySelector<HTMLSelectElement>(
+                            '#apply select[name="position"]'
+                          );
+
+                        if (select) {
+                          select.value = job.title;
+
+                          select.dispatchEvent(
+                            new Event("change", {
+                              bubbles: true,
+                            })
+                          );
+                        }
+                      }}
+                    >
+                      Apply Now
+                      <ArrowUpRight size={15} />
+                    </a>
+                  ) : (
+                    <span className="dcc-closed-message">
+                      {now === null
+                        ? "Checking availability..."
+                        : "Applications are closed."}
+                    </span>
+                  )}
+
+                </div>
 
               </div>
 
@@ -221,7 +252,7 @@ export default function JobListings({
 
         {filtered.length === 0 && (
           <div className="dcc-empty">
-            No positions found in this category.
+            No positions found matching your filters.
           </div>
         )}
 
@@ -229,4 +260,4 @@ export default function JobListings({
 
     </div>
   );
-}   
+}
