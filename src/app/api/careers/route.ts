@@ -1,12 +1,14 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 import { jobs, isJobOpen } from "@/data/jobs";
+import { sendAcknowledgment } from "@/lib/email";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(100),
-  email: z.string().email().max(150),
+  email: z.string().trim().email().max(150),
   phone: z.string().trim().min(7).max(30),
+
   experience: z.enum([
     "Fresh Graduate",
     "Less than 1 year",
@@ -14,9 +16,10 @@ const schema = z.object({
     "3–5 years",
     "5+ years",
   ]),
+
   position: z.string().trim().min(2).max(150),
-  portfolio: z.string().max(500),
-  message: z.string().max(3000),
+  portfolio: z.string().trim().max(500),
+  message: z.string().trim().max(3000),
   consent: z.literal("yes"),
 });
 
@@ -41,7 +44,7 @@ export async function POST(request: Request) {
           success: false,
           message: "Please check all required fields.",
         },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -51,16 +54,18 @@ export async function POST(request: Request) {
     const validPosition =
       data.position === "General Application" ||
       jobs.some(
-        (job) => job.title === data.position && isJobOpen(job, Date.now()),
+        (job) =>
+          job.title === data.position &&
+          isJobOpen(job, Date.now())
       );
 
     if (!validPosition) {
       return NextResponse.json(
         {
           success: false,
-          message: "Invalid position selected.",
+          message: "This position is no longer available.",
         },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -75,17 +80,18 @@ export async function POST(request: Request) {
           success: false,
           message: "Upload a valid PDF or DOCX under 3 MB.",
         },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
     const attachment = Buffer.from(await cv.arrayBuffer());
-
     const isPdf = /\.pdf$/i.test(cv.name);
 
     const validSignature = isPdf
       ? attachment.subarray(0, 5).toString() === "%PDF-"
-      : attachment.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+      : attachment
+          .subarray(0, 4)
+          .equals(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
 
     if (!validSignature) {
       return NextResponse.json(
@@ -93,7 +99,7 @@ export async function POST(request: Request) {
           success: false,
           message: "Invalid CV file format.",
         },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -102,7 +108,15 @@ export async function POST(request: Request) {
     const recipient = process.env.CAREERS_EMAIL || user;
 
     if (!user || !password || !recipient) {
-      throw new Error("Missing email configuration.");
+      console.error("Career email configuration missing.");
+
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Application service is temporarily unavailable.",
+        },
+        { status: 503 }
+      );
     }
 
     const transporter = nodemailer.createTransport({
@@ -116,7 +130,9 @@ export async function POST(request: Request) {
       socketTimeout: 20000,
     });
 
-    await transporter.sendMail({
+    // Send application to company
+
+    const info = await transporter.sendMail({
       from: `"DevCore Careers" <${user}>`,
       to: recipient,
       replyTo: data.email,
@@ -125,7 +141,7 @@ export async function POST(request: Request) {
 
       text: `
 NEW CAREER APPLICATION
-DevCore System
+DEVCORE SYSTEM
 
 Name: ${data.name}
 Email: ${data.email}
@@ -152,10 +168,30 @@ The applicant's CV is attached.
       ],
     });
 
+    if (!info.accepted.length) {
+      throw new Error("SMTP recipient not accepted.");
+    }
+
+    // Automated reply after successful application
+
+    after(async () => {
+      try {
+        await sendAcknowledgment({
+          name: data.name,
+          email: data.email,
+          type: "careers",
+          topic: data.position,
+        });
+      } catch (error) {
+        console.error("Career acknowledgment failed:", error);
+      }
+    });
+
     return NextResponse.json({
       success: true,
       message: "Application submitted successfully.",
     });
+
   } catch (error) {
     console.error("Career application failed:", error);
 
@@ -164,7 +200,7 @@ The applicant's CV is attached.
         success: false,
         message: "Unable to submit application. Please try again.",
       },
-      { status: 500 },
+      { status: 500 }
     );
   }
 }

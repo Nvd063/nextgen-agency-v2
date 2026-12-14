@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
-
+import { after } from "next/server";
+import { sendAcknowledgment } from "@/lib/email";
 const schema = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
@@ -32,10 +33,9 @@ export async function POST(request: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         {
-          message:
-            "Please provide valid contact information.",
+          message: "Please provide valid contact information.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     if (data.website) {
       return NextResponse.json(
         { message: "Invalid submission." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json(
         { message: "Contact service is temporarily unavailable." },
-        { status: 503 }
+        { status: 503 },
       );
     }
 
@@ -96,20 +96,31 @@ DevCore System Website
       `.trim(),
     });
 
+    after(async () => {
+      try {
+        await sendAcknowledgment({
+          name: data.name,
+          email: data.email,
+          type: "contact",
+          topic: data.subject,
+        });
+      } catch (error) {
+        console.error("Contact acknowledgment failed:", error);
+      }
+    });
+
     return NextResponse.json({
       success: true,
       message: "Message sent successfully.",
     });
-
   } catch (error) {
     console.error("Contact submission failed:", error);
 
     return NextResponse.json(
       {
-        message:
-          "Unable to send your message. Please try again.",
+        message: "Unable to send your message. Please try again.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

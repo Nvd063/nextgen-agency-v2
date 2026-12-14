@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
+import OfficeLocation from "@/components/contact/OfficeLocation";
 import {
   ArrowUpRight,
   Mail,
@@ -23,10 +23,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="dccn-page">
-
       <section className="dccn-hero">
         <div className="dccn-container">
-
           <div className="dccn-label">
             <i /> CONNECT WITH US
           </div>
@@ -38,18 +36,15 @@ export default function ContactPage() {
           </h1>
 
           <p>
-            Have a project, a question or a new idea?
-            Let's explore what we can build together.
+            Have a project, a question or a new idea? Let's explore what we can
+            build together.
           </p>
-
         </div>
       </section>
 
       <section className="dccn-main">
         <div className="dccn-container dccn-grid">
-
           <div className="dccn-information">
-
             <div className="dccn-label">
               <i /> GET IN TOUCH
             </div>
@@ -61,12 +56,11 @@ export default function ContactPage() {
             </h2>
 
             <p className="dccn-intro">
-              From initial consultation to complete digital
-              transformation, we're here to help.
+              From initial consultation to complete digital transformation,
+              we're here to help.
             </p>
 
             <div className="dccn-info-list">
-
               <div className="dccn-info-item">
                 <div className="dccn-icon">
                   <Mail size={20} />
@@ -96,11 +90,9 @@ export default function ContactPage() {
                   <p>We aim to respond within one business day.</p>
                 </div>
               </div>
-
             </div>
 
             <div className="dccn-quick-links">
-
               <Link href="/careers">
                 <BriefcaseBusiness size={19} />
                 <div>
@@ -118,16 +110,13 @@ export default function ContactPage() {
                 </div>
                 <ArrowUpRight size={16} />
               </Link>
-
             </div>
-
           </div>
 
           <ContactForm />
-
         </div>
       </section>
-
+      <OfficeLocation />
     </main>
   );
 }
