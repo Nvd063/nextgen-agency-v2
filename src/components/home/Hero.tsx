@@ -58,8 +58,9 @@ export default function Hero() {
         </div>
 
         <a
-          href="https://wa.me/923057200064"
+          href="/#consultation"
           target="_blank"
+          id="consultation"
           rel="noopener noreferrer"
           className="dc-hero-cta"
         >

@@ -81,7 +81,7 @@ export default function Navbar() {
 
         <div className="dc-nav-actions">
           <a
-            href="https://wa.me/923057200064"
+            href="/contact"
             target="_blank"
             rel="noopener noreferrer"
             className="dc-talk"
