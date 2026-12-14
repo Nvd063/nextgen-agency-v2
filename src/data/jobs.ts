@@ -1,3 +1,4 @@
+
 export type Job = {
   id: string;
   title: string;
@@ -5,6 +6,7 @@ export type Job = {
   type: string;
   location: string;
   status: "open" | "closed";
+  datePosted?: string;
   deadline: string | null;
   description: string;
   requirements: string[];
@@ -18,6 +20,7 @@ export const jobs: Job[] = [
     type: "Full-time",
     location: "Pakistan",
     status: "open",
+    datePosted: "2026-12-14",
     deadline: "2027-01-10",
     description:
       "Build scalable web applications, modern interfaces and secure backend systems.",
@@ -36,6 +39,7 @@ export const jobs: Job[] = [
     type: "Full-time",
     location: "Pakistan",
     status: "open",
+    datePosted: "2026-12-14",
     deadline: "2027-01-15",
     description:
       "Develop intelligent AI agents, automation workflows and AI-powered business solutions.",
@@ -54,6 +58,7 @@ export const jobs: Job[] = [
     type: "Full-time",
     location: "Pakistan",
     status: "open",
+    datePosted: "2026-12-14",
     deadline: "2027-01-05",
     description:
       "Identify business opportunities, engage international clients and convert leads into projects.",
@@ -72,6 +77,7 @@ export const jobs: Job[] = [
     type: "Full-time",
     location: "Pakistan",
     status: "open",
+    datePosted: "2026-12-14",
     deadline: "2027-01-12",
     description:
       "Develop high-performance Shopify stores and customized e-commerce experiences.",
@@ -159,6 +165,19 @@ export function isJobOpen(
   now: number
 ): boolean {
   if (job.status !== "open") return false;
+
+  if (job.datePosted) {
+    const publicationDate = Date.parse(
+      `${job.datePosted}T00:00:00+05:00`
+    );
+
+    if (
+      !Number.isFinite(publicationDate) ||
+      now < publicationDate
+    ) {
+      return false;
+    }
+  }
 
   if (!job.deadline) return true;
 
