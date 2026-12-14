@@ -1,15 +1,7 @@
-import type { Metadata } from "next";
+
 import Link from "next/link";
 import { createSEO } from "@/lib/seo";
-
-export const metadata = createSEO({
-  title: "Software Development, AI & IT Services",
-
-  description:
-    "Explore professional IT services including full-stack web development, mobile applications, AI automation, e-commerce development, custom software, CRM, ERP, cloud computing and DevOps.",
-
-  path: "/services",
-});
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 import {
   ArrowUpRight,
@@ -28,6 +20,13 @@ import {
 
 import { services } from "@/data/services";
 import "./services.css";
+
+export const metadata = createSEO({
+  title: "Software Development, AI & IT Services in Pakistan",
+  description:
+    "DevCore System provides professional software development and IT services in Lahore, Pakistan, serving businesses worldwide. Explore web development, mobile apps, AI automation, Shopify, e-commerce, CRM, ERP, cloud computing and DevOps solutions.",
+  path: "/services",
+});
 
 const icons = {
   web: Code2,
@@ -69,14 +68,26 @@ export default function ServicesPage() {
   return (
     <main className="dcs-page">
 
+      {/* SEO STRUCTURED DATA */}
+
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
+
       {/* HERO */}
 
       <section className="dcs-hero">
         <div className="dcs-container">
 
-          <nav className="dcs-breadcrumb" aria-label="Breadcrumb">
+          <nav
+            className="dcs-breadcrumb"
+            aria-label="Breadcrumb"
+          >
             <Link href="/">Home</Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <span aria-current="page">Services</span>
           </nav>
 
@@ -94,18 +105,19 @@ export default function ServicesPage() {
               </h1>
 
               <p className="dcs-hero-description">
-                From modern software engineering to
-                intelligent automation, we build technology
-                designed to move your business forward.
+                From modern software engineering to intelligent
+                automation, we build technology designed to move
+                your business forward.
               </p>
 
               <div className="dcs-actions">
+
                 <Link
                   href="/#consultation"
                   className="dcs-button"
                 >
                   Discuss Your Project
-                  <ArrowUpRight size={17} />
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </Link>
 
                 <a
@@ -113,25 +125,30 @@ export default function ServicesPage() {
                   className="dcs-outline-button"
                 >
                   Explore Services
-                  <ArrowRight size={16} />
+                  <ArrowRight size={16} aria-hidden="true" />
                 </a>
+
               </div>
             </div>
 
             <div className="dcs-hero-visual">
 
               <div className="dcs-visual-header">
+
                 <span>DEVCORE / CAPABILITIES</span>
+
                 <span className="dcs-status">
                   <i /> ENGINEERING
                 </span>
+
               </div>
 
               <div className="dcs-visual-grid">
 
                 {services.map((service) => {
                   const Icon =
-                    icons[service.icon as keyof typeof icons];
+                    icons[service.icon as keyof typeof icons] ||
+                    Code2;
 
                   return (
                     <Link
@@ -139,7 +156,12 @@ export default function ServicesPage() {
                       href={`/services/${service.slug}`}
                       className="dcs-visual-item"
                     >
-                      <Icon size={25} strokeWidth={1.5} />
+                      <Icon
+                        size={25}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+
                       <span>{service.title}</span>
                     </Link>
                   );
@@ -168,6 +190,7 @@ export default function ServicesPage() {
         <div className="dcs-container">
 
           <div className="dcs-heading">
+
             <div className="dcs-label">
               <span />
               WHAT WE DO
@@ -179,16 +202,19 @@ export default function ServicesPage() {
             </h2>
 
             <p>
-              Comprehensive digital capabilities for
-              ambitious businesses and modern challenges.
+              Comprehensive software development, artificial
+              intelligence and IT solutions for ambitious
+              businesses and modern challenges.
             </p>
+
           </div>
 
           <div className="dcs-services-grid">
 
             {services.map((service) => {
               const Icon =
-                icons[service.icon as keyof typeof icons];
+                icons[service.icon as keyof typeof icons] ||
+                Code2;
 
               return (
                 <article
@@ -199,7 +225,11 @@ export default function ServicesPage() {
                   <div className="dcs-card-top">
 
                     <div className="dcs-icon">
-                      <Icon size={27} strokeWidth={1.6} />
+                      <Icon
+                        size={27}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
                     </div>
 
                     <span className="dcs-number">
@@ -218,7 +248,10 @@ export default function ServicesPage() {
                       .slice(0, 4)
                       .map((feature) => (
                         <div key={feature}>
-                          <CheckCircle2 size={15} />
+                          <CheckCircle2
+                            size={15}
+                            aria-hidden="true"
+                          />
                           <span>{feature}</span>
                         </div>
                       ))}
@@ -238,9 +271,15 @@ export default function ServicesPage() {
                   <Link
                     href={`/services/${service.slug}`}
                     className="dcs-card-link"
+                    aria-label={`Explore ${service.title}`}
                   >
                     Explore Service
-                    <ArrowUpRight size={17} />
+
+                    <ArrowUpRight
+                      size={17}
+                      aria-hidden="true"
+                    />
+
                   </Link>
 
                 </article>
@@ -254,6 +293,7 @@ export default function ServicesPage() {
       {/* ENGINEERING PRINCIPLES */}
 
       <section className="dcs-section dcs-principles-section">
+
         <div className="dcs-container">
 
           <div className="dcs-heading">
@@ -280,11 +320,17 @@ export default function ServicesPage() {
                   key={item.title}
                   className="dcs-principle"
                 >
-                  <Icon size={26} strokeWidth={1.6} />
+
+                  <Icon
+                    size={26}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
 
                   <h3>{item.title}</h3>
 
                   <p>{item.description}</p>
+
                 </article>
               );
             })}
@@ -296,11 +342,13 @@ export default function ServicesPage() {
       {/* FINAL CTA */}
 
       <section className="dcs-section">
+
         <div className="dcs-container">
 
           <div className="dcs-cta">
 
             <div>
+
               <div className="dcs-label">
                 <span />
                 LET'S BUILD SOMETHING
@@ -315,6 +363,7 @@ export default function ServicesPage() {
                 Let's discuss the right technology
                 for your business.
               </p>
+
             </div>
 
             <Link
@@ -322,7 +371,12 @@ export default function ServicesPage() {
               className="dcs-button"
             >
               Start a Project
-              <ArrowUpRight size={18} />
+
+              <ArrowUpRight
+                size={18}
+                aria-hidden="true"
+              />
+
             </Link>
 
           </div>

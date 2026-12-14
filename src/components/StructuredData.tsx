@@ -3,8 +3,10 @@ import { company } from "@/data/company";
 export default function StructuredData() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${company.url}/#organization`,
+    hasMap:
+      "https://www.google.com/maps/search/?api=1&query=DevCore+System+34-S+Main+Boulevard+Gulberg+II+Lahore",
 
     name: company.name,
     url: company.url,

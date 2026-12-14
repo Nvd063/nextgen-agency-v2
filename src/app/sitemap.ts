@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
-
+import { projects } from "@/data/projects";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${company.url}/services/${service.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+
+    ...projects.map((project) => ({
+      url: `${company.url}/portfolio/${project.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

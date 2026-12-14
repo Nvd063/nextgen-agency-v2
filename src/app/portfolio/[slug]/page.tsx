@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
+import { createSEO } from "@/lib/seo";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -26,19 +26,35 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: Props): Promise<Metadata> {
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
 
   const project = projects.find(
     (item) => item.slug === slug
   );
 
-  return {
-    title: project
-      ? `${project.title} | DevCore System`
-      : "Project Not Found | DevCore System",
-    description: project?.description,
-  };
+  if (!project) {
+    return {
+      title: "Project Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  return createSEO({
+    title: `${project.title} - ${project.category} Portfolio`,
+
+    description:
+      `Explore ${project.title}, a ${project.category} portfolio reference featured by DevCore System.`,
+
+    path: `/portfolio/${slug}`,
+
+    image: project.image,
+  });
 }
 
 export default function ProjectPage({

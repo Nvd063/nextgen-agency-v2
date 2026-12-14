@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-
+import { createSEO } from "@/lib/seo";
+import { serviceSEO } from "@/data/service-seo";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -44,21 +45,48 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
 
-  const service = services.find((item) => item.slug === slug);
+  const service = services.find(
+    (item) => item.slug === slug
+  );
 
   if (!service) {
     return {
-      title: "Service Not Found | DevCore System",
+      title: "Service Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
-  return {
-    title: `${service.title} | DevCore System`,
-    description: service.description,
-  };
+  const seo = serviceSEO[slug];
+
+  const fallbackTitle = slug
+    .split("-")
+    .map(
+      (word) =>
+        word.charAt(0).toUpperCase() + word.slice(1)
+    )
+    .join(" ");
+
+  return createSEO({
+    title:
+      seo?.title ||
+      `${fallbackTitle} Services`,
+
+    description:
+      seo?.description ||
+      `Explore professional ${fallbackTitle.toLowerCase()} solutions from DevCore System in Lahore, Pakistan.`,
+
+    path: `/services/${slug}`,
+  });
 }
 
 const process = [
