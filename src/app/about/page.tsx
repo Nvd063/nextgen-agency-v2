@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { createSEO } from "@/lib/seo";
-
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata = createSEO({
-  title: "About Our Software Development Company",
-
+  title: "About DevCore System | Software & IT Company in Lahore",
   description:
-    "Discover DevCore System, a Lahore-based technology company specializing in software engineering, artificial intelligence, digital transformation and scalable business solutions.",
-
+    "DevCore System is a software development and technology company based in Lahore, Pakistan, delivering web development, AI automation, mobile applications, e-commerce and enterprise software solutions worldwide.",
   path: "/about",
 });
 
@@ -33,7 +31,6 @@ import {
 } from "lucide-react";
 
 import "./about.css";
-
 
 const capabilities = [
   {
@@ -138,6 +135,12 @@ const expertise = [
 export default function AboutPage() {
   return (
     <main className="dc-about">
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ]}
+      />
 
       {/* =====================================
           ABOUT HERO
@@ -145,20 +148,14 @@ export default function AboutPage() {
 
       <section className="dca-hero">
         <div className="dca-container">
-
-          <nav
-            className="dca-breadcrumb"
-            aria-label="Breadcrumb"
-          >
+          <nav className="dca-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
             <span aria-current="page">About Us</span>
           </nav>
 
           <div className="dca-hero-grid">
-
             <div className="dca-hero-content">
-
               <div className="dca-label">
                 <span />
                 BEYOND CONVENTIONAL DEVELOPMENT
@@ -170,39 +167,27 @@ export default function AboutPage() {
               </h1>
 
               <p>
-                DevCore System brings technology,
-                creativity and engineering together
-                to transform ambitious ideas into
-                intelligent, scalable digital solutions.
+                DevCore System brings technology, creativity and engineering
+                together to transform ambitious ideas into intelligent, scalable
+                digital solutions.
               </p>
 
               <div className="dca-hero-actions">
-
-                <Link
-                  href="/#consultation"
-                  className="dca-primary-button"
-                >
+                <Link href="/#consultation" className="dca-primary-button">
                   Work With Us
                   <ArrowUpRight size={17} />
                 </Link>
 
-                <Link
-                  href="/services"
-                  className="dca-secondary-button"
-                >
+                <Link href="/services" className="dca-secondary-button">
                   Explore Services
                   <ArrowRight size={16} />
                 </Link>
-
               </div>
             </div>
 
             {/* Lightweight technology visual */}
 
-            <div
-              className="dca-hero-visual"
-              aria-hidden="true"
-            >
+            <div className="dca-hero-visual" aria-hidden="true">
               <div className="dca-visual-grid" />
 
               <div className="dca-orbit dca-orbit-one" />
@@ -238,31 +223,23 @@ export default function AboutPage() {
               <div className="dca-visual-caption">
                 TECHNOLOGY · INTELLIGENCE · INNOVATION
               </div>
-
             </div>
-
           </div>
 
           {/* Capabilities strip */}
 
           <div className="dca-capabilities">
-
             {capabilities.map((item) => {
               const Icon = item.icon;
 
               return (
-                <div
-                  key={item.title}
-                  className="dca-capability"
-                >
+                <div key={item.title} className="dca-capability">
                   <Icon size={21} strokeWidth={1.6} />
                   <span>{item.title}</span>
                 </div>
               );
             })}
-
           </div>
-
         </div>
       </section>
 
@@ -272,9 +249,7 @@ export default function AboutPage() {
 
       <section className="dca-section">
         <div className="dca-container dca-story-grid">
-
           <div className="dca-story-content">
-
             <div className="dca-label">
               <span />
               WHO WE ARE
@@ -286,32 +261,26 @@ export default function AboutPage() {
             </h2>
 
             <p>
-              DevCore System is a technology-driven
-              software development company focused on
-              creating meaningful digital solutions for
-              modern businesses.
+              DevCore System is a technology-driven software development company
+              focused on creating meaningful digital solutions for modern
+              businesses.
             </p>
 
             <p>
-              Our approach combines software engineering,
-              artificial intelligence, modern design and
-              business understanding. We focus on building
-              solutions that are not only visually
-              compelling, but also reliable, adaptable
-              and efficient.
+              Our approach combines software engineering, artificial
+              intelligence, modern design and business understanding. We focus
+              on building solutions that are not only visually compelling, but
+              also reliable, adaptable and efficient.
             </p>
 
             <p>
-              From an initial concept to a complete digital
-              product, our objective is to simplify
-              complexity and help businesses move forward
-              with confidence.
+              From an initial concept to a complete digital product, our
+              objective is to simplify complexity and help businesses move
+              forward with confidence.
             </p>
-
           </div>
 
           <div className="dca-expertise-panel">
-
             <div className="dca-panel-top">
               <div className="dca-icon-box">
                 <Layers3 size={23} />
@@ -323,26 +292,19 @@ export default function AboutPage() {
             <h3>Built around your ambitions.</h3>
 
             <div className="dca-expertise-list">
-
               {expertise.map((item) => (
                 <div key={item}>
                   <CheckCircle2 size={17} />
                   <span>{item}</span>
                 </div>
               ))}
-
             </div>
 
-            <Link
-              href="/services"
-              className="dca-text-link"
-            >
+            <Link href="/services" className="dca-text-link">
               Discover our expertise
               <ArrowUpRight size={16} />
             </Link>
-
           </div>
-
         </div>
       </section>
 
@@ -352,7 +314,6 @@ export default function AboutPage() {
 
       <section className="dca-section dca-mv-section">
         <div className="dca-container">
-
           <div className="dca-section-heading">
             <div className="dca-label">
               <span />
@@ -366,12 +327,8 @@ export default function AboutPage() {
           </div>
 
           <div className="dca-mv-grid">
-
             <article className="dca-mv-card">
-
-              <span className="dca-card-number">
-                01 / MISSION
-              </span>
+              <span className="dca-card-number">01 / MISSION</span>
 
               <div className="dca-icon-box">
                 <Target size={25} />
@@ -380,24 +337,16 @@ export default function AboutPage() {
               <h3>Our Mission</h3>
 
               <p>
-                To empower businesses through intelligent,
-                reliable and scalable technology that
-                simplifies operations, solves real-world
+                To empower businesses through intelligent, reliable and scalable
+                technology that simplifies operations, solves real-world
                 challenges and creates lasting value.
               </p>
 
-              <Target
-                className="dca-mv-watermark"
-                aria-hidden="true"
-              />
-
+              <Target className="dca-mv-watermark" aria-hidden="true" />
             </article>
 
             <article className="dca-mv-card">
-
-              <span className="dca-card-number">
-                02 / VISION
-              </span>
+              <span className="dca-card-number">02 / VISION</span>
 
               <div className="dca-icon-box">
                 <Eye size={25} />
@@ -406,22 +355,14 @@ export default function AboutPage() {
               <h3>Our Vision</h3>
 
               <p>
-                To become a trusted technology partner
-                for businesses worldwide, shaping a
-                smarter digital future through innovation,
-                engineering excellence and responsible
-                technology.
+                To become a trusted technology partner for businesses worldwide,
+                shaping a smarter digital future through innovation, engineering
+                excellence and responsible technology.
               </p>
 
-              <Eye
-                className="dca-mv-watermark"
-                aria-hidden="true"
-              />
-
+              <Eye className="dca-mv-watermark" aria-hidden="true" />
             </article>
-
           </div>
-
         </div>
       </section>
 
@@ -431,9 +372,7 @@ export default function AboutPage() {
 
       <section className="dca-section">
         <div className="dca-container">
-
           <div className="dca-section-heading">
-
             <div className="dca-label">
               <span />
               WHAT DRIVES US
@@ -445,43 +384,32 @@ export default function AboutPage() {
             </h2>
 
             <p>
-              The values behind our engineering,
-              decisions and professional relationships.
+              The values behind our engineering, decisions and professional
+              relationships.
             </p>
-
           </div>
 
           <div className="dca-values-grid">
-
             {values.map((item) => {
               const Icon = item.icon;
 
               return (
-                <article
-                  className="dca-value-card"
-                  key={item.number}
-                >
-
+                <article className="dca-value-card" key={item.number}>
                   <div className="dca-value-top">
-
                     <div className="dca-icon-box">
                       <Icon size={22} strokeWidth={1.7} />
                     </div>
 
                     <span>{item.number}</span>
-
                   </div>
 
                   <h3>{item.title}</h3>
 
                   <p>{item.description}</p>
-
                 </article>
               );
             })}
-
           </div>
-
         </div>
       </section>
 
@@ -491,9 +419,7 @@ export default function AboutPage() {
 
       <section className="dca-section dca-approach-section">
         <div className="dca-container">
-
           <div className="dca-section-heading">
-
             <div className="dca-label">
               <span />
               HOW WE THINK
@@ -505,45 +431,32 @@ export default function AboutPage() {
             </h2>
 
             <p>
-              A thoughtful engineering approach
-              built around real business needs.
+              A thoughtful engineering approach built around real business
+              needs.
             </p>
-
           </div>
 
           <div className="dca-approach-grid">
-
             {approach.map((item, index) => {
               const Icon = item.icon;
 
               return (
-                <article
-                  className="dca-approach-card"
-                  key={item.title}
-                >
-
+                <article className="dca-approach-card" key={item.title}>
                   <div className="dca-approach-top">
-
                     <div className="dca-icon-box">
                       <Icon size={23} />
                     </div>
 
-                    <span>
-                      STEP / 0{index + 1}
-                    </span>
-
+                    <span>STEP / 0{index + 1}</span>
                   </div>
 
                   <h3>{item.title}</h3>
 
                   <p>{item.description}</p>
-
                 </article>
               );
             })}
-
           </div>
-
         </div>
       </section>
 
@@ -553,11 +466,8 @@ export default function AboutPage() {
 
       <section className="dca-section">
         <div className="dca-container">
-
           <div className="dca-global-panel">
-
             <div className="dca-global-content">
-
               <div className="dca-label">
                 <span />
                 WITHOUT BOUNDARIES
@@ -569,41 +479,27 @@ export default function AboutPage() {
               </h2>
 
               <p>
-                We embrace a global perspective,
-                modern engineering standards and
-                collaborative development practices
-                to support businesses wherever they
-                operate.
+                We embrace a global perspective, modern engineering standards
+                and collaborative development practices to support businesses
+                wherever they operate.
               </p>
 
-              <Link
-                href="/#consultation"
-                className="dca-text-link"
-              >
+              <Link href="/#consultation" className="dca-text-link">
                 Connect with our team
                 <ArrowUpRight size={16} />
               </Link>
-
             </div>
 
-            <div
-              className="dca-global-visual"
-              aria-hidden="true"
-            >
+            <div className="dca-global-visual" aria-hidden="true">
               <div className="dca-global-ring" />
               <div className="dca-global-ring" />
               <div className="dca-global-ring" />
 
-              <Globe2
-                size={150}
-                strokeWidth={0.65}
-              />
+              <Globe2 size={150} strokeWidth={0.65} />
 
               <span className="dca-global-dot" />
             </div>
-
           </div>
-
         </div>
       </section>
 
@@ -613,11 +509,8 @@ export default function AboutPage() {
 
       <section className="dca-final-section">
         <div className="dca-container">
-
           <div className="dca-final-cta">
-
             <div>
-
               <div className="dca-label">
                 <span />
                 THE NEXT CHAPTER
@@ -628,26 +521,16 @@ export default function AboutPage() {
                 <span> what&apos;s next.</span>
               </h2>
 
-              <p>
-                Your ambition. Our engineering.
-                Endless possibilities.
-              </p>
-
+              <p>Your ambition. Our engineering. Endless possibilities.</p>
             </div>
 
-            <Link
-              href="/#consultation"
-              className="dca-primary-button"
-            >
+            <Link href="/#consultation" className="dca-primary-button">
               Start a Project
               <ArrowUpRight size={18} />
             </Link>
-
           </div>
-
         </div>
       </section>
-
     </main>
   );
 }

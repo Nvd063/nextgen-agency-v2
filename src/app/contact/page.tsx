@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import OfficeLocation from "@/components/contact/OfficeLocation";
 import { createSEO } from "@/lib/seo";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata = createSEO({
-  title: "Contact Our Software Development Company in Lahore",
-
+  title: "Contact DevCore System | IT Company in Gulberg, Lahore",
   description:
-    "Contact DevCore System in Gulberg, Lahore, Pakistan, for professional software development, AI solutions, website development and digital transformation consultations.",
-
+    "Contact DevCore System at 34-S Main Boulevard, Gulberg II, Lahore, Pakistan, for professional web development, software engineering, AI automation, mobile apps and IT consulting services.",
   path: "/contact",
 });
 import {
@@ -24,10 +23,15 @@ import ContactForm from "@/components/contact/ContactForm";
 
 import "./contact.css";
 
-
 export default function ContactPage() {
   return (
     <main className="dccn-page">
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
+      />
       <section className="dccn-hero">
         <div className="dccn-container">
           <div className="dccn-label">
